@@ -97,6 +97,33 @@ final class PassLabel: NSTextField {
     override func hitTest(_ point: NSPoint) -> NSView? { nil }
 }
 
+/// The red close light of a macOS window: a dot that shows its × while the pointer is on it.
+final class CloseLight: NSButton {
+    private var over = false { didSet { needsDisplay = true } }
+    override func updateTrackingAreas() {
+        trackingAreas.forEach(removeTrackingArea)
+        addTrackingArea(NSTrackingArea(rect: bounds, options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect],
+                                       owner: self, userInfo: nil))
+    }
+    override func mouseEntered(with event: NSEvent) { over = true }
+    override func mouseExited(with event: NSEvent) { over = false }
+    override func draw(_ dirtyRect: NSRect) {
+        let r = bounds.insetBy(dx: 0.5, dy: 0.5)
+        NSColor(red: 1, green: 0.373, blue: 0.341, alpha: 1).setFill()
+        NSBezierPath(ovalIn: r).fill()
+        NSColor(red: 0.886, green: 0.271, blue: 0.247, alpha: 1).setStroke()
+        NSBezierPath(ovalIn: r).stroke()
+        guard over else { return }
+        let x = NSBezierPath(), c = NSPoint(x: bounds.midX, y: bounds.midY), d = bounds.width * 0.2
+        x.move(to: NSPoint(x: c.x - d, y: c.y - d)); x.line(to: NSPoint(x: c.x + d, y: c.y + d))
+        x.move(to: NSPoint(x: c.x - d, y: c.y + d)); x.line(to: NSPoint(x: c.x + d, y: c.y - d))
+        x.lineWidth = 1.3
+        x.lineCapStyle = .round
+        NSColor(red: 0.30, green: 0.0, blue: 0.0, alpha: 0.8).setStroke()
+        x.stroke()
+    }
+}
+
 final class TimerView: NSView {
     let watch: Stopwatch
     var onChange: () -> Void = {}
@@ -105,6 +132,7 @@ final class TimerView: NSView {
     private let dot = NSView()
     private let row = NSStackView()
     private let goButton = NSButton(title: "Start", target: nil, action: nil)
+    private let close = CloseLight(title: "", target: nil, action: nil)
     private var hovered = false { didSet { needsDisplay = true; applyHover() } }
 
     init(watch: Stopwatch) {
@@ -128,6 +156,11 @@ final class TimerView: NSView {
         dot.layer?.borderColor = NSColor.white.cgColor
         dot.layer?.borderWidth = 1
         addSubview(dot)
+        close.isBordered = false
+        close.target = self
+        close.action = #selector(hide)
+        close.toolTip = "Luk (vis igen fra stopuret i menulinjen)"
+        addSubview(close)
 
         func button(_ title: String, _ action: Selector, tip: String? = nil) -> NSButton {
             let b = NSButton(title: title, target: self, action: action)
@@ -146,8 +179,7 @@ final class TimerView: NSView {
         row.orientation = .horizontal
         row.spacing = 4
         for b in [lapButton, goButton, button("Nulstil", #selector(reset), tip: "R, eller Hyper+R overalt"),
-                  button("−", #selector(smaller), tip: "Mindre"), button("+", #selector(bigger), tip: "Større"),
-                  button("×", #selector(hide), tip: "Skjul (vis igen fra menulinjen)")] {
+                  button("−", #selector(smaller), tip: "Mindre"), button("+", #selector(bigger), tip: "Større")] {
             row.addArrangedSubview(b)
         }
         addSubview(row)
@@ -204,10 +236,12 @@ final class TimerView: NSView {
         let rw = row.fittingSize.width
         row.frame = NSRect(x: (w - rw) / 2, y: h - rowH - 4, width: rw, height: rowH)
         dot.frame = NSRect(x: 8, y: 8, width: 8, height: 8)
+        close.frame = NSRect(x: 9, y: 9, width: 12, height: 12)
     }
 
     private func applyHover() {
         row.isHidden = !hovered
+        close.isHidden = !hovered
         needsLayout = true
         refresh()
     }
