@@ -71,8 +71,12 @@ final class IconButton: NSButton {
 
 // MARK: - Look (font and colour), remembered
 
-struct FontChoice { let name: String; let make: (CGFloat) -> NSFont }
-struct ColorChoice { let name: String; let color: NSColor }
+/// A user-visible text in the language macOS runs in (Resources/<lang>.lproj/Localizable.strings), English otherwise.
+func L(_ key: String) -> String { Bundle.main.localizedString(forKey: key, value: key, table: nil) }
+
+/// `name` is the remembered id (the first choices were saved under Danish names); `title` is what the menu shows.
+struct FontChoice { let name: String; let title: String; let make: (CGFloat) -> NSFont }
+struct ColorChoice { let name: String; let key: String; let color: NSColor; var title: String { L(key) } }
 
 let fontChoices: [FontChoice] = {
     func named(_ ps: String) -> ((CGFloat) -> NSFont)? {
@@ -99,18 +103,19 @@ let fontChoices: [FontChoice] = {
         ("Georgia", named("Georgia-Bold")),
         ("Chalkboard", named("ChalkboardSE-Bold")),
     ]
-    return list.compactMap { n, f in f.map { FontChoice(name: n, make: $0) } }
+    let titles = ["System": L("System"), "Afrundet": L("Rounded"), "Mono": L("Mono")]
+    return list.compactMap { n, f in f.map { FontChoice(name: n, title: titles[n] ?? n, make: $0) } }
 }()
 
 let colorChoices: [ColorChoice] = [
-    ColorChoice(name: "Hvid", color: .white),
-    ColorChoice(name: "Gul", color: NSColor(red: 1, green: 0.84, blue: 0.04, alpha: 1)),
-    ColorChoice(name: "Orange", color: NSColor(red: 1, green: 0.62, blue: 0.04, alpha: 1)),
-    ColorChoice(name: "Rød", color: NSColor(red: 1, green: 0.27, blue: 0.23, alpha: 1)),
-    ColorChoice(name: "Pink", color: NSColor(red: 1, green: 0.22, blue: 0.37, alpha: 1)),
-    ColorChoice(name: "Grøn", color: NSColor(red: 0.19, green: 0.82, blue: 0.35, alpha: 1)),
-    ColorChoice(name: "Cyan", color: NSColor(red: 0.39, green: 0.82, blue: 1, alpha: 1)),
-    ColorChoice(name: "Sort", color: .black),
+    ColorChoice(name: "Hvid", key: "White", color: .white),
+    ColorChoice(name: "Gul", key: "Yellow", color: NSColor(red: 1, green: 0.84, blue: 0.04, alpha: 1)),
+    ColorChoice(name: "Orange", key: "Orange", color: NSColor(red: 1, green: 0.62, blue: 0.04, alpha: 1)),
+    ColorChoice(name: "Rød", key: "Red", color: NSColor(red: 1, green: 0.27, blue: 0.23, alpha: 1)),
+    ColorChoice(name: "Pink", key: "Pink", color: NSColor(red: 1, green: 0.22, blue: 0.37, alpha: 1)),
+    ColorChoice(name: "Grøn", key: "Green", color: NSColor(red: 0.19, green: 0.82, blue: 0.35, alpha: 1)),
+    ColorChoice(name: "Cyan", key: "Cyan", color: NSColor(red: 0.39, green: 0.82, blue: 1, alpha: 1)),
+    ColorChoice(name: "Sort", key: "Black", color: .black),
 ]
 
 /// How see-through the background behind the digits is, in percent: 100 is no background at all.
@@ -164,17 +169,17 @@ final class TimerView: NSView {
         close.isBordered = false
         close.target = self
         close.action = #selector(hide)
-        close.toolTip = "Luk (vis igen fra stopuret i menulinjen)"
+        close.toolTip = L("Close (show it again from the stopwatch in the menu bar)")
         addSubview(close)
 
         let red = NSColor(red: 0.9, green: 0.28, blue: 0.18, alpha: 1)
-        lapButton = IconButton(.lap, fill: red, tip: "Omgang – mellemrum, eller Hyper+Mellemrum overalt", target: self, action: #selector(lap))
-        goButton = IconButton(.play, tip: "Start/pause – P, eller Hyper+P overalt", target: self, action: #selector(toggle))
-        resetButton = IconButton(.reset, tip: "Nulstil – R, eller Hyper+R overalt", target: self, action: #selector(reset))
+        lapButton = IconButton(.lap, fill: red, tip: L("Lap – Space, or Hyper+Space anywhere"), target: self, action: #selector(lap))
+        goButton = IconButton(.play, tip: L("Start/pause – P, or Hyper+P anywhere"), target: self, action: #selector(toggle))
+        resetButton = IconButton(.reset, tip: L("Reset – R, or Hyper+R anywhere"), target: self, action: #selector(reset))
         let small = NSColor.white.withAlphaComponent(0.12)
-        gearButton = IconButton(.gear, fill: small, tip: "Skrifttype og farve", target: self, action: #selector(showLook))
-        minusButton = IconButton(.minus, fill: small, tip: "Mindre", target: self, action: #selector(smaller))
-        plusButton = IconButton(.plus, fill: small, tip: "Større", target: self, action: #selector(bigger))
+        gearButton = IconButton(.gear, fill: small, tip: L("Font and colour"), target: self, action: #selector(showLook))
+        minusButton = IconButton(.minus, fill: small, tip: L("Smaller"), target: self, action: #selector(smaller))
+        plusButton = IconButton(.plus, fill: small, tip: L("Larger"), target: self, action: #selector(bigger))
         [lapButton, goButton, resetButton, gearButton, minusButton, plusButton].forEach { addSubview($0!) }
         applyHover()
     }
@@ -291,22 +296,22 @@ final class TimerView: NSView {
 
     @objc func showLook() {
         let m = NSMenu()
-        let fontItem = NSMenuItem(title: "Skrifttype", action: nil, keyEquivalent: "")
+        let fontItem = NSMenuItem(title: L("Font"), action: nil, keyEquivalent: "")
         let fm = NSMenu()
         for c in fontChoices {
-            let i = NSMenuItem(title: c.name, action: #selector(pickFont(_:)), keyEquivalent: "")
+            let i = NSMenuItem(title: c.title, action: #selector(pickFont(_:)), keyEquivalent: "")
             i.target = self
             i.representedObject = c.name
             i.state = c.name == font.name ? .on : .off
-            i.attributedTitle = NSAttributedString(string: c.name, attributes: [.font: clockFont(c, 14)])
+            i.attributedTitle = NSAttributedString(string: c.title, attributes: [.font: clockFont(c, 14)])
             fm.addItem(i)
         }
         fontItem.submenu = fm
         m.addItem(fontItem)
-        let colorItem = NSMenuItem(title: "Farve", action: nil, keyEquivalent: "")
+        let colorItem = NSMenuItem(title: L("Colour"), action: nil, keyEquivalent: "")
         let cm = NSMenu()
         for c in colorChoices {
-            let i = NSMenuItem(title: c.name, action: #selector(pickColor(_:)), keyEquivalent: "")
+            let i = NSMenuItem(title: c.title, action: #selector(pickColor(_:)), keyEquivalent: "")
             i.target = self
             i.representedObject = c.name
             i.state = c.name == color.name ? .on : .off
@@ -319,11 +324,11 @@ final class TimerView: NSView {
         }
         colorItem.submenu = cm
         m.addItem(colorItem)
-        let alphaItem = NSMenuItem(title: "Baggrund", action: nil, keyEquivalent: "")
+        let alphaItem = NSMenuItem(title: L("Background"), action: nil, keyEquivalent: "")
         let am = NSMenu()
         let current = transparency
         for t in transparencyChoices {
-            let i = NSMenuItem(title: t == 100 ? "100 % (ingen baggrund)" : t == 0 ? "0 % (helt dækkende)" : "\(t) %", action: #selector(pickTransparency(_:)), keyEquivalent: "")
+            let i = NSMenuItem(title: t == 100 ? "100 % (\(L("no background")))" : t == 0 ? "0 % (\(L("solid")))" : "\(t) %", action: #selector(pickTransparency(_:)), keyEquivalent: "")
             i.target = self
             i.tag = t
             i.state = t == current ? .on : .off

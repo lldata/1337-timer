@@ -66,7 +66,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         registerHotKey(id: 2, keyCode: kVK_ANSI_P, mods: hyper) { [weak self] in self?.view.toggle() }
         registerHotKey(id: 3, keyCode: kVK_ANSI_R, mods: hyper) { [weak self] in self?.view.reset() }
         let fbOK = registerHotKey(id: 4, keyCode: kVK_Space, mods: controlKey | shiftKey) { [weak self] in self?.view.lap() }
-        shortcutInfo = "Hyper+Mellemrum: \(lapOK ? "✓" : "✗ optaget")  ·  ⌃⇧Mellemrum: \(fbOK ? "✓" : "✗ optaget")"
+        let taken = "✗ " + L("taken")
+        shortcutInfo = "\(L("Hyper+Space")): \(lapOK ? "✓" : taken)  ·  \(L("⌃⇧Space")): \(fbOK ? "✓" : taken)"
         NSLog("DFTimer shortcuts: %@", shortcutInfo)
 
         status = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
@@ -91,18 +92,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             i.target = self
             m.addItem(i)
         }
-        item("Omgang", #selector(lap))
-        item("Start/pause", #selector(toggle))
-        item("Nulstil", #selector(reset))
+        item(L("Lap"), #selector(lap))
+        item(L("Start/pause"), #selector(toggle))
+        item(L("Reset"), #selector(reset))
         m.addItem(.separator())
-        item("Vis uret", #selector(showPanel))
-        item("Skjul uret", #selector(hidePanel))
+        item(L("Show clock"), #selector(showPanel))
+        item(L("Hide clock"), #selector(hidePanel))
         m.addItem(.separator())
         let info = NSMenuItem(title: shortcutInfo, action: nil, keyEquivalent: "")
         info.isEnabled = false
         m.addItem(info)
         m.addItem(.separator())
-        item("Afslut Deep Fitness Timer", #selector(quit), "q")
+        item(L("Quit Deep Fitness Timer"), #selector(quit), "q")
         status.menu = m
     }
 

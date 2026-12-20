@@ -2,6 +2,8 @@
 
 A transparent stopwatch with laps that floats above every app on macOS, full-screen spaces included.
 
+Speaks every macOS language: the texts are in `tools/translations.py`, which writes `Resources/<lang>.lproj`.
+
 Build: `./build.sh` → `Deep Fitness Timer.app` (drag it to Applications if you like).
 
 - Space: lap (the big clock restarts, the total keeps running) · P: start/pause · R: reset — when the clock has focus
