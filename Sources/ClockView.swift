@@ -208,9 +208,8 @@ final class TimerView: NSView {
 
     private var subText: String {
         let n = watch.laps.count
-        var s = n > 0 ? "Omgang \(n + 1) · forrige \(fmt(watch.laps[n - 1])) · " : ""
-        s += "I alt \(fmt(watch.elapsed))"
-        return !watch.running && watch.elapsed > 0 ? "Pause · " + s : s
+        // Lap number · previous lap · total, without words.
+        return n > 0 ? "\(n + 1) · \(fmt(watch.laps[n - 1])) · \(fmt(watch.elapsed))" : fmt(watch.elapsed)
     }
 
     override func draw(_ dirtyRect: NSRect) {
@@ -320,7 +319,7 @@ final class TimerView: NSView {
         }
         colorItem.submenu = cm
         m.addItem(colorItem)
-        let alphaItem = NSMenuItem(title: "Baggrundens gennemsigtighed", action: nil, keyEquivalent: "")
+        let alphaItem = NSMenuItem(title: "Baggrund", action: nil, keyEquivalent: "")
         let am = NSMenu()
         let current = transparency
         for t in transparencyChoices {
