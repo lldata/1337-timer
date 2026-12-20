@@ -1,0 +1,326 @@
+import AppKit
+
+// MARK: - Window
+
+final class Panel: NSPanel {
+    override var canBecomeKey: Bool { true }
+    override var canBecomeMain: Bool { false }
+}
+
+/// The red close light of a macOS window: a dot that shows its × while the pointer is on it.
+final class CloseLight: NSButton {
+    private var over = false { didSet { needsDisplay = true } }
+    override func updateTrackingAreas() {
+        trackingAreas.forEach(removeTrackingArea)
+        addTrackingArea(NSTrackingArea(rect: bounds, options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect],
+                                       owner: self, userInfo: nil))
+    }
+    override func mouseEntered(with event: NSEvent) { over = true }
+    override func mouseExited(with event: NSEvent) { over = false }
+    override func draw(_ dirtyRect: NSRect) {
+        let r = bounds.insetBy(dx: 0.5, dy: 0.5)
+        NSColor(red: 1, green: 0.373, blue: 0.341, alpha: 1).setFill()
+        NSBezierPath(ovalIn: r).fill()
+        NSColor(red: 0.886, green: 0.271, blue: 0.247, alpha: 1).setStroke()
+        NSBezierPath(ovalIn: r).stroke()
+        guard over else { return }
+        let x = NSBezierPath(), c = NSPoint(x: bounds.midX, y: bounds.midY), d = bounds.width * 0.2
+        x.move(to: NSPoint(x: c.x - d, y: c.y - d)); x.line(to: NSPoint(x: c.x + d, y: c.y + d))
+        x.move(to: NSPoint(x: c.x - d, y: c.y + d)); x.line(to: NSPoint(x: c.x + d, y: c.y - d))
+        x.lineWidth = 1.3
+        x.lineCapStyle = .round
+        NSColor(red: 0.30, green: 0.0, blue: 0.0, alpha: 0.8).setStroke()
+        x.stroke()
+    }
+}
+
+/// A round button that draws one Material icon in white.
+final class IconButton: NSButton {
+    var icon: Icon { didSet { needsDisplay = true } }
+    var fill: NSColor
+    private var over = false { didSet { needsDisplay = true } }
+
+    init(_ icon: Icon, fill: NSColor = NSColor.white.withAlphaComponent(0.16), tip: String, target: AnyObject, action: Selector) {
+        self.icon = icon
+        self.fill = fill
+        super.init(frame: .zero)
+        isBordered = false
+        title = ""
+        toolTip = tip
+        self.target = target
+        self.action = action
+    }
+    required init?(coder: NSCoder) { fatalError() }
+
+    override var isFlipped: Bool { true }
+    override func updateTrackingAreas() {
+        trackingAreas.forEach(removeTrackingArea)
+        addTrackingArea(NSTrackingArea(rect: bounds, options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect],
+                                       owner: self, userInfo: nil))
+    }
+    override func mouseEntered(with event: NSEvent) { over = true }
+    override func mouseExited(with event: NSEvent) { over = false }
+    override func draw(_ dirtyRect: NSRect) {
+        let bg = over ? fill.blended(withFraction: 0.25, of: .white) ?? fill : fill
+        bg.setFill()
+        NSBezierPath(ovalIn: bounds).fill()
+        NSColor.white.setFill()
+        icon.path(in: bounds.insetBy(dx: bounds.width * 0.2, dy: bounds.height * 0.2)).fill()
+    }
+}
+
+// MARK: - Look (font and colour), remembered
+
+struct FontChoice { let name: String; let make: (CGFloat) -> NSFont }
+struct ColorChoice { let name: String; let color: NSColor }
+
+let fontChoices: [FontChoice] = {
+    func named(_ ps: String) -> ((CGFloat) -> NSFont)? {
+        NSFont(name: ps, size: 12) == nil ? nil : { NSFont(name: ps, size: $0)! }
+    }
+    let system: (CGFloat) -> NSFont = { .systemFont(ofSize: $0, weight: .heavy) }
+    let rounded: (CGFloat) -> NSFont = { s in
+        let f = NSFont.systemFont(ofSize: s, weight: .heavy)
+        return f.fontDescriptor.withDesign(.rounded).flatMap { NSFont(descriptor: $0, size: s) } ?? f
+    }
+    let list: [(String, ((CGFloat) -> NSFont)?)] = [
+        ("System", system),
+        ("Afrundet", rounded),
+        ("Mono", { .monospacedSystemFont(ofSize: $0, weight: .heavy) }),
+        ("Avenir Next", named("AvenirNext-Heavy")),
+        ("Futura", named("Futura-Bold")),
+        ("Helvetica Neue", named("HelveticaNeue-Bold")),
+        ("DIN", named("DINAlternate-Bold")),
+        ("Menlo", named("Menlo-Bold")),
+        ("Georgia", named("Georgia-Bold")),
+        ("Chalkboard", named("ChalkboardSE-Bold")),
+    ]
+    return list.compactMap { n, f in f.map { FontChoice(name: n, make: $0) } }
+}()
+
+let colorChoices: [ColorChoice] = [
+    ColorChoice(name: "Hvid", color: .white),
+    ColorChoice(name: "Gul", color: NSColor(red: 1, green: 0.84, blue: 0.04, alpha: 1)),
+    ColorChoice(name: "Orange", color: NSColor(red: 1, green: 0.62, blue: 0.04, alpha: 1)),
+    ColorChoice(name: "Rød", color: NSColor(red: 1, green: 0.27, blue: 0.23, alpha: 1)),
+    ColorChoice(name: "Pink", color: NSColor(red: 1, green: 0.22, blue: 0.37, alpha: 1)),
+    ColorChoice(name: "Grøn", color: NSColor(red: 0.19, green: 0.82, blue: 0.35, alpha: 1)),
+    ColorChoice(name: "Cyan", color: NSColor(red: 0.39, green: 0.82, blue: 1, alpha: 1)),
+    ColorChoice(name: "Sort", color: .black),
+]
+
+/// The chosen font with monospaced digits, so the clock does not jiggle as it ticks.
+func clockFont(_ c: FontChoice, _ size: CGFloat) -> NSFont {
+    let f = c.make(size)
+    let d = f.fontDescriptor.addingAttributes([.featureSettings: [[
+        NSFontDescriptor.FeatureKey.typeIdentifier: kNumberSpacingType,
+        NSFontDescriptor.FeatureKey.selectorIdentifier: kMonospacedNumbersSelector,
+    ]]])
+    return NSFont(descriptor: d, size: size) ?? f
+}
+
+// MARK: - Clock view
+
+final class TimerView: NSView {
+    let watch: Stopwatch
+    var onChange: () -> Void = {}
+    private let d = UserDefaults.standard
+    private let dot = NSView()
+    private let close = CloseLight(title: "", target: nil, action: nil)
+    private var lapButton: IconButton!, goButton: IconButton!, resetButton: IconButton!
+    private var gearButton: IconButton!, minusButton: IconButton!, plusButton: IconButton!
+    var hovered = false { didSet { applyHover() } }
+
+    private var font: FontChoice { fontChoices.first { $0.name == d.string(forKey: "font") } ?? fontChoices[0] }
+    private var color: ColorChoice { colorChoices.first { $0.name == d.string(forKey: "color") } ?? colorChoices[0] }
+
+    init(watch: Stopwatch) {
+        self.watch = watch
+        super.init(frame: .zero)
+        wantsLayer = true
+        dot.wantsLayer = true
+        dot.layer?.backgroundColor = NSColor(red: 0.9, green: 0.28, blue: 0.18, alpha: 1).cgColor
+        dot.layer?.cornerRadius = 4
+        dot.layer?.borderColor = NSColor.white.cgColor
+        dot.layer?.borderWidth = 1
+        addSubview(dot)
+        close.isBordered = false
+        close.target = self
+        close.action = #selector(hide)
+        close.toolTip = "Luk (vis igen fra stopuret i menulinjen)"
+        addSubview(close)
+
+        let red = NSColor(red: 0.9, green: 0.28, blue: 0.18, alpha: 1)
+        lapButton = IconButton(.lap, fill: red, tip: "Omgang – mellemrum, eller Hyper+Mellemrum overalt", target: self, action: #selector(lap))
+        goButton = IconButton(.play, tip: "Start/pause – P, eller Hyper+P overalt", target: self, action: #selector(toggle))
+        resetButton = IconButton(.reset, tip: "Nulstil – R, eller Hyper+R overalt", target: self, action: #selector(reset))
+        let small = NSColor.white.withAlphaComponent(0.12)
+        gearButton = IconButton(.gear, fill: small, tip: "Skrifttype og farve", target: self, action: #selector(showLook))
+        minusButton = IconButton(.minus, fill: small, tip: "Mindre", target: self, action: #selector(smaller))
+        plusButton = IconButton(.plus, fill: small, tip: "Større", target: self, action: #selector(bigger))
+        [lapButton, goButton, resetButton, gearButton, minusButton, plusButton].forEach { addSubview($0!) }
+        applyHover()
+    }
+    required init?(coder: NSCoder) { fatalError() }
+
+    override var acceptsFirstResponder: Bool { true }
+    override var isFlipped: Bool { true }
+
+    override func updateTrackingAreas() {
+        trackingAreas.forEach(removeTrackingArea)
+        addTrackingArea(NSTrackingArea(rect: bounds, options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect],
+                                       owner: self, userInfo: nil))
+    }
+    override func mouseEntered(with event: NSEvent) { hovered = true }
+    override func mouseExited(with event: NSEvent) { hovered = false }
+
+    override func mouseDown(with event: NSEvent) {
+        window?.makeFirstResponder(self)
+        window?.performDrag(with: event)
+    }
+
+    override func keyDown(with event: NSEvent) {
+        if !event.modifierFlags.intersection([.command, .control, .option]).isEmpty { return super.keyDown(with: event) }
+        switch event.charactersIgnoringModifiers?.lowercased() {
+        case " ": if !event.isARepeat { lap() }
+        case "p": toggle()
+        case "r": reset()
+        default: super.keyDown(with: event)
+        }
+    }
+
+    private var subText: String {
+        let n = watch.laps.count
+        var s = n > 0 ? "Omgang \(n + 1) · forrige \(fmt(watch.laps[n - 1])) · " : ""
+        s += "I alt \(fmt(watch.elapsed))"
+        return !watch.running && watch.elapsed > 0 ? "Pause · " + s : s
+    }
+
+    override func draw(_ dirtyRect: NSRect) {
+        // Nearly invisible when idle: a fully transparent pixel would let clicks and hover fall through.
+        NSColor.black.withAlphaComponent(hovered ? 0.55 : 0.006).setFill()
+        NSBezierPath(roundedRect: bounds, xRadius: 14, yRadius: 14).fill()
+
+        // The clock fills the window, leaving room for the controls while they show.
+        let avail = NSRect(x: 4, y: hovered ? 28 : 4, width: bounds.width - 8,
+                           height: bounds.height - (hovered ? 28 + 40 : 8))
+        let text = fmt(watch.current)
+        let template = String(text.map { $0.isNumber ? "0" : $0 })
+        let ref = clockFont(font, 100)
+        let refW = (template as NSString).size(withAttributes: [.font: ref]).width
+        let cap = ref.capHeight / 100
+        let showSub = avail.height >= 64
+        let subRatio: CGFloat = 0.16, gapRatio: CGFloat = 0.14
+        let perUnitH = cap + (showSub ? gapRatio + subRatio * 0.72 : 0)
+        var size = min(avail.width * 0.97 / (refW / 100), avail.height / perUnitH)
+        size = max(10, size)
+        let f = clockFont(font, size)
+
+        let ink = color.color
+        let shadow = NSShadow()
+        let dark = (ink.usingColorSpace(.sRGB).map { 0.299 * $0.redComponent + 0.587 * $0.greenComponent + 0.114 * $0.blueComponent } ?? 1) < 0.4
+        shadow.shadowColor = (dark ? NSColor.white : NSColor.black).withAlphaComponent(0.85)
+        shadow.shadowBlurRadius = max(3, size * 0.04)
+        shadow.shadowOffset = .zero
+
+        let blockH = perUnitH * size
+        let top = avail.midY - blockH / 2
+        let attrs: [NSAttributedString.Key: Any] = [.font: f, .foregroundColor: ink, .shadow: shadow]
+        let w = (text as NSString).size(withAttributes: attrs).width
+        // In a flipped view a string is drawn from the top of its line box: lift it by the space above cap height.
+        (text as NSString).draw(at: NSPoint(x: bounds.midX - w / 2, y: top - (f.ascender - f.capHeight)), withAttributes: attrs)
+
+        guard showSub else { return }
+        var sf = clockFont(font, size * subRatio)
+        let sub = subText
+        let maxW = avail.width * 0.97
+        let sw0 = (sub as NSString).size(withAttributes: [.font: sf]).width
+        if sw0 > maxW { sf = clockFont(font, size * subRatio * maxW / sw0) }
+        let sattrs: [NSAttributedString.Key: Any] = [.font: sf, .foregroundColor: ink.withAlphaComponent(0.9), .shadow: shadow]
+        let sw = (sub as NSString).size(withAttributes: sattrs).width
+        let subTop = top + cap * size + gapRatio * size
+        (sub as NSString).draw(at: NSPoint(x: bounds.midX - sw / 2, y: subTop - (sf.ascender - sf.capHeight)), withAttributes: sattrs)
+    }
+
+    override func layout() {
+        super.layout()
+        let w = bounds.width, h = bounds.height
+        dot.frame = NSRect(x: 8, y: 8, width: 8, height: 8)
+        close.frame = NSRect(x: 9, y: 9, width: 12, height: 12)
+        let s: CGFloat = 18
+        plusButton.frame = NSRect(x: w - 7 - s, y: 6, width: s, height: s)
+        minusButton.frame = NSRect(x: w - 7 - 2 * s - 5, y: 6, width: s, height: s)
+        gearButton.frame = NSRect(x: w - 7 - 3 * s - 10, y: 6, width: s, height: s)
+        let b: CGFloat = 30, gap: CGFloat = 10
+        let x0 = (w - (3 * b + 2 * gap)) / 2
+        for (k, btn) in [lapButton!, goButton!, resetButton!].enumerated() {
+            btn.frame = NSRect(x: x0 + CGFloat(k) * (b + gap), y: h - b - 6, width: b, height: b)
+        }
+    }
+
+    private func applyHover() {
+        [close, lapButton, goButton, resetButton, gearButton, minusButton, plusButton].forEach { $0?.isHidden = !hovered }
+        refresh()
+    }
+
+    func refresh() {
+        goButton.icon = watch.running ? .pause : .play
+        dot.isHidden = !watch.running || hovered
+        needsDisplay = true
+    }
+
+    // MARK: Font and colour menu
+
+    @objc func showLook() {
+        let m = NSMenu()
+        let fontItem = NSMenuItem(title: "Skrifttype", action: nil, keyEquivalent: "")
+        let fm = NSMenu()
+        for c in fontChoices {
+            let i = NSMenuItem(title: c.name, action: #selector(pickFont(_:)), keyEquivalent: "")
+            i.target = self
+            i.representedObject = c.name
+            i.state = c.name == font.name ? .on : .off
+            i.attributedTitle = NSAttributedString(string: c.name, attributes: [.font: clockFont(c, 14)])
+            fm.addItem(i)
+        }
+        fontItem.submenu = fm
+        m.addItem(fontItem)
+        let colorItem = NSMenuItem(title: "Farve", action: nil, keyEquivalent: "")
+        let cm = NSMenu()
+        for c in colorChoices {
+            let i = NSMenuItem(title: c.name, action: #selector(pickColor(_:)), keyEquivalent: "")
+            i.target = self
+            i.representedObject = c.name
+            i.state = c.name == color.name ? .on : .off
+            i.image = NSImage(size: NSSize(width: 14, height: 14), flipped: false) { r in
+                c.color.setFill(); NSBezierPath(ovalIn: r.insetBy(dx: 1, dy: 1)).fill()
+                NSColor.gray.setStroke(); NSBezierPath(ovalIn: r.insetBy(dx: 1, dy: 1)).stroke()
+                return true
+            }
+            cm.addItem(i)
+        }
+        colorItem.submenu = cm
+        m.addItem(colorItem)
+        m.popUp(positioning: nil, at: NSPoint(x: 0, y: gearButton.bounds.height + 4), in: gearButton)
+    }
+
+    @objc func pickFont(_ i: NSMenuItem) { d.set(i.representedObject as? String, forKey: "font"); needsDisplay = true }
+    @objc func pickColor(_ i: NSMenuItem) { d.set(i.representedObject as? String, forKey: "color"); needsDisplay = true }
+
+    @objc func lap() { watch.lap(); refresh(); onChange() }
+    @objc func toggle() { watch.toggle(); refresh(); onChange() }
+    @objc func reset() { watch.reset(); refresh(); onChange() }
+    @objc func hide() { window?.orderOut(nil) }
+    @objc func smaller() { scale(0.85) }
+    @objc func bigger() { scale(1.18) }
+
+    private func scale(_ f: CGFloat) {
+        guard let win = window else { return }
+        var r = win.frame
+        let top = r.maxY
+        r.size.width = max(win.minSize.width, r.width * f)
+        r.size.height = max(win.minSize.height, r.height * f)
+        r.origin.y = top - r.height
+        win.setFrame(r, display: true, animate: false)
+    }
+}

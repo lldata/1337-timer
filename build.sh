@@ -5,7 +5,7 @@ cd "${0:A:h}"
 APP="Deep Fitness Timer.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-swiftc -O -swift-version 5 Sources/main.swift -o "$APP/Contents/MacOS/DeepFitnessTimer" \
+swiftc -O -swift-version 5 Sources/*.swift -o "$APP/Contents/MacOS/DeepFitnessTimer" \
   -framework AppKit -framework Carbon
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
