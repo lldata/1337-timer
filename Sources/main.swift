@@ -84,14 +84,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     var shortcut = Shortcut.load()
 
     func applicationDidFinishLaunching(_ note: Notification) {
-        panel = Panel(contentRect: NSRect(x: 0, y: 0, width: 300, height: 150),
+        panel = Panel(contentRect: NSRect(x: 0, y: 0, width: 345, height: 227),
                       styleMask: [.borderless, .nonactivatingPanel, .resizable],
                       backing: .buffered, defer: false)
         panel.isOpaque = false
         panel.backgroundColor = .clear
         panel.hasShadow = false
         panel.level = .statusBar
-        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
+        applySpaces(panel)
         panel.isFloatingPanel = true
         panel.hidesOnDeactivate = false
         panel.becomesKeyOnlyIfNeeded = false
@@ -102,7 +102,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         view.onRecordShortcut = { [weak self] in self?.recordShortcut() }
         panel.contentView = view
         if !panel.setFrameUsingName("DFTimerPanel"), let s = NSScreen.main?.visibleFrame {
-            panel.setFrameOrigin(NSPoint(x: s.maxX - 320, y: s.maxY - 170))
+            panel.setFrameOrigin(NSPoint(x: s.maxX - 365, y: s.maxY - 247))
         }
         panel.setFrameAutosaveName("DFTimerPanel")
         panel.orderFrontRegardless()
@@ -188,6 +188,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc func showPanel() { panel.orderFrontRegardless() }
     @objc func hidePanel() { panel.orderOut(nil) }
     @objc func quit() { NSApp.terminate(nil) }
+}
+
+// Defaults until the person picks otherwise: red Cascadia Code on an 85 % see-through background.
+UserDefaults.standard.register(defaults: ["font": "Cascadia Code", "color": "Rød", "bgTransparency": 85, "allSpaces": true])
+// Cascadia Code (SIL Open Font License) ships inside the app so the default font is there on every Mac.
+// build.sh keeps the Fonts folder; Xcode copies the file to Resources itself.
+for f in (Bundle.main.urls(forResourcesWithExtension: "ttf", subdirectory: "Fonts") ?? [])
+    + (Bundle.main.urls(forResourcesWithExtension: "ttf", subdirectory: nil) ?? []) {
+    CTFontManagerRegisterFontsForURL(f as CFURL, .process, nil)
 }
 
 let app = NSApplication.shared

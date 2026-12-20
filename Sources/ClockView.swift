@@ -82,6 +82,12 @@ let fontChoices: [FontChoice] = {
     func named(_ ps: String) -> ((CGFloat) -> NSFont)? {
         NSFont(name: ps, size: 12) == nil ? nil : { NSFont(name: ps, size: $0)! }
     }
+    // The bold of a family, for a font whose named instances differ between installs.
+    func bold(_ family: String) -> ((CGFloat) -> NSFont)? {
+        let m = NSFontManager.shared
+        return m.font(withFamily: family, traits: .boldFontMask, weight: 9, size: 12) == nil ? nil
+            : { m.font(withFamily: family, traits: .boldFontMask, weight: 9, size: $0)! }
+    }
     let system: (CGFloat) -> NSFont = { .systemFont(ofSize: $0, weight: .heavy) }
     let rounded: (CGFloat) -> NSFont = { s in
         let f = NSFont.systemFont(ofSize: s, weight: .heavy)
@@ -95,7 +101,7 @@ let fontChoices: [FontChoice] = {
         ("Futura", named("Futura-Bold")),
         ("Helvetica Neue", named("HelveticaNeue-Bold")),
         ("DIN", named("DINAlternate-Bold")),
-        ("Cascadia Code", named("CascadiaCode-Regular_Bold")),
+        ("Cascadia Code", named("CascadiaCode-Regular_Bold") ?? bold("Cascadia Code")),
         ("Menlo", named("Menlo-Bold")),
         ("Monaco", named("Monaco")),
         ("PT Mono", named("PTMono-Bold")),
@@ -122,6 +128,13 @@ let colorChoices: [ColorChoice] = [
 let transparencyChoices: [Int] = [100, 85, 70, 55, 40, 25, 10, 0]
 
 /// The chosen font with monospaced digits, so the clock does not jiggle as it ticks.
+/// On every desktop and over full-screen apps, or only on the desktop where the clock was put.
+func applySpaces(_ w: NSWindow) {
+    w.collectionBehavior = UserDefaults.standard.bool(forKey: "allSpaces")
+        ? [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
+        : [.fullScreenAuxiliary, .ignoresCycle]
+}
+
 func clockFont(_ c: FontChoice, _ size: CGFloat) -> NSFont {
     let f = c.make(size)
     let d = f.fontDescriptor.addingAttributes([.featureSettings: [[
@@ -377,6 +390,11 @@ final class TimerView: NSView {
         let sc = NSMenuItem(title: "\(L("Shortcut")): \(shortcutTitle())", action: nil, keyEquivalent: "")
         sc.isEnabled = false
         m.addItem(sc)
+        let all = NSMenuItem(title: L("Show on all desktops"), action: #selector(toggleAllSpaces), keyEquivalent: "")
+        all.target = self
+        all.state = d.bool(forKey: "allSpaces") ? .on : .off
+        m.addItem(all)
+        m.addItem(.separator())
         let rec = NSMenuItem(title: L("Record a new shortcut…"), action: #selector(recordShortcut), keyEquivalent: "")
         rec.target = self
         m.addItem(rec)
@@ -385,6 +403,10 @@ final class TimerView: NSView {
 
     @objc func pickFont(_ i: NSMenuItem) { d.set(i.representedObject as? String, forKey: "font"); needsDisplay = true }
     @objc func recordShortcut() { onRecordShortcut() }
+    @objc func toggleAllSpaces() {
+        d.set(!d.bool(forKey: "allSpaces"), forKey: "allSpaces")
+        if let w = window { applySpaces(w) }
+    }
     @objc func pickTransparency(_ i: NSMenuItem) { d.set(i.tag, forKey: "bgTransparency"); needsDisplay = true }
     @objc func pickColor(_ i: NSMenuItem) { d.set(i.representedObject as? String, forKey: "color"); needsDisplay = true }
 

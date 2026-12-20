@@ -44,7 +44,7 @@ brit = "|".join(KEYS)
 T["en-GB"] = brit; T["en-AU"] = brit
 T["en"] = brit.replace("Font and colour","Font and color").replace("|Colour|","|Color|")
 # Later keys: (Shortcut, Record a new shortcut…, Press the new shortcut – Esc cancels); "Space" comes from "Hyper+Space".
-NEW_KEYS = ["Shortcut", "Record a new shortcut…", "Press the new shortcut – Esc cancels"]
+NEW_KEYS = ["Shortcut", "Record a new shortcut…", "Press the new shortcut – Esc cancels", "Show on all desktops"]
 NEW = {
 "da":"Genvej|Optag ny genvej…|Tryk den nye genvej – Esc fortryder",
 "de":"Kurzbefehl|Neuen Kurzbefehl aufnehmen …|Neuen Kurzbefehl drücken – Esc bricht ab",
@@ -82,6 +82,8 @@ NEW = {
 "zh-Hans":"快捷键|录制新快捷键…|按下新快捷键 – 按 Esc 取消",
 "zh-Hant":"快速鍵|錄製新的快速鍵…|按下新的快速鍵 – 按 Esc 取消",
 }
+ALL = {'da': 'Vis på alle skriveborde', 'de': 'Auf allen Schreibtischen zeigen', 'fr': 'Afficher sur tous les bureaux', 'es': 'Mostrar en todos los escritorios', 'es-419': 'Mostrar en todos los escritorios', 'it': 'Mostra su tutte le scrivanie', 'nl': 'Op alle bureaubladen tonen', 'sv': 'Visa på alla skrivbord', 'nb': 'Vis på alle skrivebord', 'fi': 'Näytä kaikilla työpöydillä', 'pt-BR': 'Mostrar em todas as mesas', 'pt-PT': 'Mostrar em todas as secretárias', 'pl': 'Pokazuj na wszystkich biurkach', 'cs': 'Zobrazit na všech plochách', 'sk': 'Zobraziť na všetkých plochách', 'hu': 'Megjelenítés minden íróasztalon', 'ro': 'Afișează pe toate birourile', 'hr': 'Prikaži na svim radnim površinama', 'sl': 'Prikaži na vseh namizjih', 'ca': 'Mostra a tots els escriptoris', 'ru': 'Показывать на всех рабочих столах', 'uk': 'Показувати на всіх робочих столах', 'el': 'Εμφάνιση σε όλες τις επιφάνειες εργασίας', 'tr': 'Tüm masaüstlerinde göster', 'ar': 'العرض على كل أسطح المكتب', 'he': 'הצגה בכל שולחנות העבודה', 'hi': 'सभी डेस्कटॉप पर दिखाएँ', 'th': 'แสดงบนเดสก์ท็อปทั้งหมด', 'vi': 'Hiển thị trên mọi màn hình nền', 'id': 'Tampilkan di semua desktop', 'ms': 'Tunjukkan pada semua desktop', 'ja': 'すべてのデスクトップに表示', 'ko': '모든 데스크탑에 표시', 'zh-Hans': '在所有桌面上显示', 'zh-Hant': '在所有桌面上顯示'}
+for k, v in ALL.items(): NEW[k] += "|" + v
 NEW["fr-CA"] = NEW["fr"]; NEW["zh-HK"] = NEW["zh-Hant"]
 for e in ("en", "en-GB", "en-AU"): NEW[e] = "|".join(NEW_KEYS)
 # Keys no longer used by the app.
