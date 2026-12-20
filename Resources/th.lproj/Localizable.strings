@@ -1,4 +1,4 @@
-/* Deep Fitness Timer */
+/* 1337 Timer */
 "Close (show it again from the stopwatch in the menu bar)" = "ปิด (แสดงอีกครั้งได้จากนาฬิกาจับเวลาในแถบเมนู)";
 "Font and colour" = "ฟอนต์และสี";
 "Smaller" = "เล็กลง";
@@ -25,7 +25,7 @@
 "Reset" = "รีเซ็ต";
 "Show clock" = "แสดงนาฬิกา";
 "Hide clock" = "ซ่อนนาฬิกา";
-"Quit Deep Fitness Timer" = "ออกจาก Deep Fitness Timer";
+"Quit 1337 Timer" = "ออกจาก 1337 Timer";
 "Shortcut" = "ปุ่มลัด";
 "Record a new shortcut…" = "บันทึกปุ่มลัดใหม่…";
 "Press the new shortcut – Esc cancels" = "กดปุ่มลัดใหม่ – Esc เพื่อยกเลิก";

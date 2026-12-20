@@ -1,4 +1,4 @@
-/* Deep Fitness Timer */
+/* 1337 Timer */
 "Close (show it again from the stopwatch in the menu bar)" = "Закрыть (снова показать через секундомер в строке меню)";
 "Font and colour" = "Шрифт и цвет";
 "Smaller" = "Меньше";
@@ -25,7 +25,7 @@
 "Reset" = "Сброс";
 "Show clock" = "Показать часы";
 "Hide clock" = "Скрыть часы";
-"Quit Deep Fitness Timer" = "Завершить Deep Fitness Timer";
+"Quit 1337 Timer" = "Завершить 1337 Timer";
 "Shortcut" = "Сочетание клавиш";
 "Record a new shortcut…" = "Записать новое сочетание…";
 "Press the new shortcut – Esc cancels" = "Нажмите новое сочетание – Esc для отмены";

@@ -1,4 +1,4 @@
-/* Deep Fitness Timer */
+/* 1337 Timer */
 "Close (show it again from the stopwatch in the menu bar)" = "关闭（可从菜单栏的秒表再次显示）";
 "Font and colour" = "字体和颜色";
 "Smaller" = "缩小";
@@ -25,7 +25,7 @@
 "Reset" = "复位";
 "Show clock" = "显示时钟";
 "Hide clock" = "隐藏时钟";
-"Quit Deep Fitness Timer" = "退出 Deep Fitness Timer";
+"Quit 1337 Timer" = "退出 1337 Timer";
 "Shortcut" = "快捷键";
 "Record a new shortcut…" = "录制新快捷键…";
 "Press the new shortcut – Esc cancels" = "按下新快捷键 – 按 Esc 取消";

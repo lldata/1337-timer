@@ -1,11 +1,11 @@
 #!/bin/zsh
-# Builds "Deep Fitness Timer.app" next to this script with the system Swift compiler.
+# Builds "1337 Timer.app" next to this script with the system Swift compiler.
 set -e
 cd "${0:A:h}"
-APP="Deep Fitness Timer.app"
+APP="1337 Timer.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-swiftc -O -swift-version 5 Sources/*.swift -o "$APP/Contents/MacOS/DeepFitnessTimer" \
+swiftc -O -swift-version 5 Sources/*.swift -o "$APP/Contents/MacOS/Timer1337" \
   -framework AppKit -framework Carbon
 cp -R Resources/*.lproj Resources/Fonts "$APP/Contents/Resources/"
 cat > "$APP/Contents/Info.plist" <<PLIST
@@ -13,10 +13,10 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
   <key>CFBundleDevelopmentRegion</key><string>en</string>
-  <key>CFBundleName</key><string>Deep Fitness Timer</string>
-  <key>CFBundleDisplayName</key><string>Deep Fitness Timer</string>
-  <key>CFBundleIdentifier</key><string>dk.lldata.DeepFitnessTimer</string>
-  <key>CFBundleExecutable</key><string>DeepFitnessTimer</string>
+  <key>CFBundleName</key><string>1337 Timer</string>
+  <key>CFBundleDisplayName</key><string>1337 Timer</string>
+  <key>CFBundleIdentifier</key><string>dk.lldata.Timer1337</string>
+  <key>CFBundleExecutable</key><string>Timer1337</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>1.0</string>
   <key>CFBundleVersion</key><string>1</string>
@@ -25,5 +25,5 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
 PLIST
-codesign --force --sign - --entitlements DeepFitnessTimer.entitlements "$APP" >/dev/null
+codesign --force --sign - --entitlements Timer1337.entitlements "$APP" >/dev/null
 echo "Built $PWD/$APP"

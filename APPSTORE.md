@@ -4,9 +4,9 @@ What to fill in when the app is created in App Store Connect.
 
 | Field | Value |
 |---|---|
-| Name | Deep Fitness Timer |
-| Bundle ID | dk.lldata.DeepFitnessTimer |
-| SKU | deepfitnesstimer-1 |
+| Name | 1337 Timer |
+| Bundle ID | dk.lldata.Timer1337 |
+| SKU | timer1337-1 |
 | Primary category | Health & Fitness |
 | Secondary category | Utilities |
 | Price | your choice (free or a tier) |
@@ -28,7 +28,7 @@ What to fill in when the app is created in App Store Connect.
 
 ## Description (en)
 
-Deep Fitness Timer is a stopwatch with laps that floats above everything on your Mac – including apps in full screen, video calls and presentations – so the time is always in sight.
+1337 Timer is a stopwatch with laps that floats above everything on your Mac – including apps in full screen, video calls and presentations – so the time is always in sight.
 
 • See-through: choose how solid the background is, from invisible to fully opaque. The digits stay crisp.
 • Laps from anywhere: press your own global shortcut to take a lap without leaving the app you are in. Pause and reset with the same modifiers plus P and R.
@@ -42,7 +42,7 @@ Made for interval training, rounds at the gym, timing talks and meetings, or any
 
 ## Description (da)
 
-Deep Fitness Timer er et stopur med omgange, der svæver over alt på din Mac – også apps i fuld skærm, videomøder og præsentationer – så tiden altid er i syne.
+1337 Timer er et stopur med omgange, der svæver over alt på din Mac – også apps i fuld skærm, videomøder og præsentationer – så tiden altid er i syne.
 
 • Gennemsigtigt: vælg hvor tæt baggrunden er, fra usynlig til helt dækkende. Tallene står skarpt.
 • Omgange fra alle apps: tryk din egen globale genvej og tag en omgang uden at forlade den app, du er i. Pause og nulstil med de samme modifikatortaster plus P og R.
@@ -64,6 +64,6 @@ Mac screenshots are 1280×800, 1440×900, 2560×1600 or 2880×1800. Show the clo
 
 ## Upload
 
-1. Xcode → open DeepFitnessTimer.xcodeproj → Product → Archive.
+1. Xcode → open Timer1337.xcodeproj → Product → Archive.
 2. Organizer → Distribute App → App Store Connect → Upload (Xcode makes the distribution certificate and profile).
 3. In App Store Connect pick the build, fill in the above, Submit for Review.

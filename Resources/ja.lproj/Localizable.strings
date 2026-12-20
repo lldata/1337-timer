@@ -1,4 +1,4 @@
-/* Deep Fitness Timer */
+/* 1337 Timer */
 "Close (show it again from the stopwatch in the menu bar)" = "閉じる（メニューバーのストップウォッチから再表示できます）";
 "Font and colour" = "フォントと色";
 "Smaller" = "小さく";
@@ -25,7 +25,7 @@
 "Reset" = "リセット";
 "Show clock" = "時計を表示";
 "Hide clock" = "時計を隠す";
-"Quit Deep Fitness Timer" = "Deep Fitness Timer を終了";
+"Quit 1337 Timer" = "1337 Timer を終了";
 "Shortcut" = "ショートカット";
 "Record a new shortcut…" = "新しいショートカットを記録…";
 "Press the new shortcut – Esc cancels" = "新しいショートカットを押してください – Esc でキャンセル";

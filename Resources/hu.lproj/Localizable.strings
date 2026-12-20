@@ -1,4 +1,4 @@
-/* Deep Fitness Timer */
+/* 1337 Timer */
 "Close (show it again from the stopwatch in the menu bar)" = "Bezárás (a menüsor stopperével jeleníthető meg újra)";
 "Font and colour" = "Betűtípus és szín";
 "Smaller" = "Kisebb";
@@ -25,7 +25,7 @@
 "Reset" = "Nullázás";
 "Show clock" = "Óra megjelenítése";
 "Hide clock" = "Óra elrejtése";
-"Quit Deep Fitness Timer" = "Kilépés a Deep Fitness Timerből";
+"Quit 1337 Timer" = "Kilépés a 1337 Timerből";
 "Shortcut" = "Billentyűparancs";
 "Record a new shortcut…" = "Új billentyűparancs rögzítése…";
 "Press the new shortcut – Esc cancels" = "Nyomja le az új billentyűparancsot – Esc: mégse";

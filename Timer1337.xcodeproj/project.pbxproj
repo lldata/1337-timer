@@ -7,8 +7,8 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		D1A000000000000000000001 /* Deep Fitness Timer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Deep Fitness Timer.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		D1A000000000000000000002 /* DeepFitnessTimer.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DeepFitnessTimer.entitlements; sourceTree = "<group>"; };
+		D1A000000000000000000001 /* 1337 Timer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "1337 Timer.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		D1A000000000000000000002 /* Timer1337.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Timer1337.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -32,7 +32,7 @@
 			children = (
 				D1A000000000000000000010 /* Sources */,
 				D1A000000000000000000011 /* Resources */,
-				D1A000000000000000000002 /* DeepFitnessTimer.entitlements */,
+				D1A000000000000000000002 /* Timer1337.entitlements */,
 				D1A000000000000000000031 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -40,7 +40,7 @@
 		D1A000000000000000000031 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				D1A000000000000000000001 /* Deep Fitness Timer.app */,
+				D1A000000000000000000001 /* 1337 Timer.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -48,9 +48,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		D1A000000000000000000040 /* DeepFitnessTimer */ = {
+		D1A000000000000000000040 /* Timer1337 */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = D1A000000000000000000060 /* Build configuration list for PBXNativeTarget "DeepFitnessTimer" */;
+			buildConfigurationList = D1A000000000000000000060 /* Build configuration list for PBXNativeTarget "Timer1337" */;
 			buildPhases = (
 				D1A000000000000000000021 /* Sources */,
 				D1A000000000000000000020 /* Frameworks */,
@@ -64,9 +64,9 @@
 				D1A000000000000000000010 /* Sources */,
 				D1A000000000000000000011 /* Resources */,
 			);
-			name = DeepFitnessTimer;
-			productName = DeepFitnessTimer;
-			productReference = D1A000000000000000000001 /* Deep Fitness Timer.app */;
+			name = Timer1337;
+			productName = Timer1337;
+			productReference = D1A000000000000000000001 /* 1337 Timer.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -84,7 +84,7 @@
 					};
 				};
 			};
-			buildConfigurationList = D1A000000000000000000061 /* Build configuration list for PBXProject "DeepFitnessTimer" */;
+			buildConfigurationList = D1A000000000000000000061 /* Build configuration list for PBXProject "Timer1337" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -97,7 +97,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				D1A000000000000000000040 /* DeepFitnessTimer */,
+				D1A000000000000000000040 /* Timer1337 */,
 			);
 		};
 /* End PBXProject section */
@@ -157,7 +157,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = DeepFitnessTimer.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Timer1337.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
@@ -165,7 +165,7 @@
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Deep Fitness Timer";
+				INFOPLIST_KEY_CFBundleDisplayName = "1337 Timer";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_LSUIElement = YES;
@@ -175,8 +175,9 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = dk.lldata.DeepFitnessTimer;
-				PRODUCT_NAME = "Deep Fitness Timer";
+				PRODUCT_BUNDLE_IDENTIFIER = dk.lldata.Timer1337;
+				PRODUCT_MODULE_NAME = Timer1337;
+				PRODUCT_NAME = "1337 Timer";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
@@ -185,7 +186,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = DeepFitnessTimer.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Timer1337.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
@@ -193,7 +194,7 @@
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "Deep Fitness Timer";
+				INFOPLIST_KEY_CFBundleDisplayName = "1337 Timer";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_LSUIElement = YES;
@@ -203,8 +204,9 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = dk.lldata.DeepFitnessTimer;
-				PRODUCT_NAME = "Deep Fitness Timer";
+				PRODUCT_BUNDLE_IDENTIFIER = dk.lldata.Timer1337;
+				PRODUCT_MODULE_NAME = Timer1337;
+				PRODUCT_NAME = "1337 Timer";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
@@ -212,7 +214,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		D1A000000000000000000060 /* Build configuration list for PBXNativeTarget "DeepFitnessTimer" */ = {
+		D1A000000000000000000060 /* Build configuration list for PBXNativeTarget "Timer1337" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				D1A000000000000000000072 /* Debug */,
@@ -221,7 +223,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		D1A000000000000000000061 /* Build configuration list for PBXProject "DeepFitnessTimer" */ = {
+		D1A000000000000000000061 /* Build configuration list for PBXProject "Timer1337" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				D1A000000000000000000070 /* Debug */,

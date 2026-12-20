@@ -1,4 +1,4 @@
-/* Deep Fitness Timer */
+/* 1337 Timer */
 "Close (show it again from the stopwatch in the menu bar)" = "Tanca (torna-ho a mostrar des del cronòmetre de la barra de menús)";
 "Font and colour" = "Tipus de lletra i color";
 "Smaller" = "Més petit";
@@ -25,7 +25,7 @@
 "Reset" = "Restableix";
 "Show clock" = "Mostra el rellotge";
 "Hide clock" = "Amaga el rellotge";
-"Quit Deep Fitness Timer" = "Surt de Deep Fitness Timer";
+"Quit 1337 Timer" = "Surt de 1337 Timer";
 "Shortcut" = "Drecera";
 "Record a new shortcut…" = "Enregistra una drecera nova…";
 "Press the new shortcut – Esc cancels" = "Prem la drecera nova – Esc per cancel·lar";

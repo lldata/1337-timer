@@ -1,5 +1,5 @@
-// Deep Fitness Timer: a transparent stopwatch with laps that floats above every
-// app, full-screen spaces included. Built by build.sh or Xcode from DeepFitnessTimer.xcodeproj.
+// 1337 Timer: a transparent stopwatch with laps that floats above every
+// app, full-screen spaces included. Built by build.sh or Xcode from Timer1337.xcodeproj.
 import AppKit
 import Carbon.HIToolbox
 
@@ -101,15 +101,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         view.shortcutTitle = { [weak self] in self?.shortcut.text ?? "" }
         view.onRecordShortcut = { [weak self] in self?.recordShortcut() }
         panel.contentView = view
-        if !panel.setFrameUsingName("DFTimerPanel"), let s = NSScreen.main?.visibleFrame {
+        if !panel.setFrameUsingName("TimerPanel"), let s = NSScreen.main?.visibleFrame {
             panel.setFrameOrigin(NSPoint(x: s.maxX - 365, y: s.maxY - 247))
         }
-        panel.setFrameAutosaveName("DFTimerPanel")
+        panel.setFrameAutosaveName("TimerPanel")
         panel.orderFrontRegardless()
 
         installHotKeyHandler()
         status = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        status.button?.image = NSImage(systemSymbolName: "stopwatch", accessibilityDescription: "Deep Fitness Timer")
+        status.button?.image = NSImage(systemSymbolName: "stopwatch", accessibilityDescription: "1337 Timer")
         status.button?.imagePosition = .imageLeading
         registerShortcuts()
 
@@ -130,7 +130,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         registerHotKey(id: 3, keyCode: kVK_ANSI_R, mods: s.mods) { [weak self] in self?.view.reset() }
         shortcutInfo = "\(L("Lap")): \(s.text) " + (lapOK ? "✓" : "✗ " + L("taken"))
             + "  ·  \(s.modsText)P  ·  \(s.modsText)R"
-        NSLog("DFTimer shortcuts: %@", shortcutInfo)
+        NSLog("1337 Timer shortcuts: %@", shortcutInfo)
         buildMenu()
     }
 
@@ -174,7 +174,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         info.isEnabled = false
         m.addItem(info)
         m.addItem(.separator())
-        item(L("Quit Deep Fitness Timer"), #selector(quit), "q")
+        item(L("Quit 1337 Timer"), #selector(quit), "q")
         status.menu = m
     }
 

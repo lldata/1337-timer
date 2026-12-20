@@ -1,4 +1,4 @@
-/* Deep Fitness Timer */
+/* 1337 Timer */
 "Close (show it again from the stopwatch in the menu bar)" = "닫기(메뉴 막대의 스톱워치에서 다시 표시)";
 "Font and colour" = "서체 및 색상";
 "Smaller" = "작게";
@@ -25,7 +25,7 @@
 "Reset" = "재설정";
 "Show clock" = "시계 보기";
 "Hide clock" = "시계 가리기";
-"Quit Deep Fitness Timer" = "Deep Fitness Timer 종료";
+"Quit 1337 Timer" = "1337 Timer 종료";
 "Shortcut" = "단축키";
 "Record a new shortcut…" = "새 단축키 기록…";
 "Press the new shortcut – Esc cancels" = "새 단축키를 누르십시오 – Esc로 취소";

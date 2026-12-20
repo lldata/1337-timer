@@ -1,11 +1,11 @@
-# Deep Fitness Timer
+# 1337 Timer
 
 A transparent stopwatch with laps that floats above every app on macOS, full-screen spaces included.
 
 Speaks every macOS language: the texts are in `tools/translations.py`, which writes `Resources/<lang>.lproj`.
 
-Build: `./build.sh` → `Deep Fitness Timer.app` (drag it to Applications if you like), or open
-`DeepFitnessTimer.xcodeproj` in Xcode (sandboxed, the App Store build; see APPSTORE.md).
+Build: `./build.sh` → `1337 Timer.app` (drag it to Applications if you like), or open
+`Timer1337.xcodeproj` in Xcode (sandboxed, the App Store build; see APPSTORE.md).
 The icon is drawn by `swift tools/make-icon.swift`.
 
 - Space: lap (the big clock restarts, the total keeps running) · P: start/pause · R: reset — when the clock has focus
