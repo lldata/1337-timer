@@ -95,7 +95,7 @@ let fontChoices: [FontChoice] = {
     }
     let list: [(String, ((CGFloat) -> NSFont)?)] = [
         ("System", system),
-        ("Afrundet", rounded),
+        ("Rounded", rounded),
         ("Mono", { .monospacedSystemFont(ofSize: $0, weight: .heavy) }),
         ("Avenir Next", named("AvenirNext-Heavy")),
         ("Futura", named("Futura-Bold")),
@@ -109,19 +109,19 @@ let fontChoices: [FontChoice] = {
         ("Georgia", named("Georgia-Bold")),
         ("Chalkboard", named("ChalkboardSE-Bold")),
     ]
-    let titles = ["System": L("System"), "Afrundet": L("Rounded"), "Mono": L("Mono")]
+    let titles = ["System": L("System"), "Rounded": L("Rounded"), "Mono": L("Mono")]
     return list.compactMap { n, f in f.map { FontChoice(name: n, title: titles[n] ?? n, make: $0) } }
 }()
 
 let colorChoices: [ColorChoice] = [
-    ColorChoice(name: "Hvid", key: "White", color: .white),
-    ColorChoice(name: "Gul", key: "Yellow", color: NSColor(red: 1, green: 0.84, blue: 0.04, alpha: 1)),
+    ColorChoice(name: "White", key: "White", color: .white),
+    ColorChoice(name: "Yellow", key: "Yellow", color: NSColor(red: 1, green: 0.84, blue: 0.04, alpha: 1)),
     ColorChoice(name: "Orange", key: "Orange", color: NSColor(red: 1, green: 0.62, blue: 0.04, alpha: 1)),
-    ColorChoice(name: "Rød", key: "Red", color: NSColor(red: 1, green: 0.27, blue: 0.23, alpha: 1)),
+    ColorChoice(name: "Red", key: "Red", color: NSColor(red: 1, green: 0.27, blue: 0.23, alpha: 1)),
     ColorChoice(name: "Pink", key: "Pink", color: NSColor(red: 1, green: 0.22, blue: 0.37, alpha: 1)),
-    ColorChoice(name: "Grøn", key: "Green", color: NSColor(red: 0.19, green: 0.82, blue: 0.35, alpha: 1)),
+    ColorChoice(name: "Green", key: "Green", color: NSColor(red: 0.19, green: 0.82, blue: 0.35, alpha: 1)),
     ColorChoice(name: "Cyan", key: "Cyan", color: NSColor(red: 0.39, green: 0.82, blue: 1, alpha: 1)),
-    ColorChoice(name: "Sort", key: "Black", color: .black),
+    ColorChoice(name: "Black", key: "Black", color: .black),
 ]
 
 /// How see-through the background behind the digits is, in percent: 100 is no background at all.

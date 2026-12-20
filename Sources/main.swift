@@ -23,7 +23,7 @@ func installHotKeyHandler() {
 @discardableResult
 func registerHotKey(id: UInt32, keyCode: Int, mods: Int, _ f: @escaping () -> Void) -> Bool {
     var ref: EventHotKeyRef?
-    let hkID = EventHotKeyID(signature: OSType(0x4446_5452), id: id) // 'DFTR'
+    let hkID = EventHotKeyID(signature: OSType(0x3133_3337), id: id) // '1337'
     if let old = hotKeyRefs.removeValue(forKey: id) { UnregisterEventHotKey(old) }
     let st = RegisterEventHotKey(UInt32(keyCode), UInt32(mods), hkID, GetApplicationEventTarget(), 0, &ref)
     if st == noErr, let ref { hotKeyHandlers[id] = f; hotKeyRefs[id] = ref }
@@ -191,7 +191,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 }
 
 // Defaults until the person picks otherwise: red Cascadia Code on an 85 % see-through background.
-UserDefaults.standard.register(defaults: ["font": "Cascadia Code", "color": "Rød", "bgTransparency": 85, "allSpaces": true])
+// Font and colour picks were once stored under Danish names; move them to the English ones.
+let oldNames = ["Afrundet": "Rounded", "Hvid": "White", "Gul": "Yellow", "Rød": "Red", "Grøn": "Green", "Sort": "Black"]
+for key in ["font", "color"] {
+    if let v = UserDefaults.standard.string(forKey: key), let new = oldNames[v] { UserDefaults.standard.set(new, forKey: key) }
+}
+UserDefaults.standard.register(defaults: ["font": "Cascadia Code", "color": "Red", "bgTransparency": 85, "allSpaces": true])
 // Cascadia Code (SIL Open Font License) ships inside the app so the default font is there on every Mac.
 // build.sh keeps the Fonts folder; Xcode copies the file to Resources itself.
 for f in (Bundle.main.urls(forResourcesWithExtension: "ttf", subdirectory: "Fonts") ?? [])
