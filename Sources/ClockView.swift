@@ -211,12 +211,6 @@ final class TimerView: NSView {
         }
     }
 
-    private var subText: String {
-        let n = watch.laps.count
-        // Lap number · previous lap · total, without words.
-        return n > 0 ? "\(n + 1) · \(fmt(watch.laps[n - 1])) · \(fmt(watch.elapsed))" : fmt(watch.elapsed)
-    }
-
     override func draw(_ dirtyRect: NSRect) {
         // The chosen background; never fully transparent, as a clear pixel would let clicks and hover fall through.
         let bgAlpha = max(0.006, 1 - CGFloat(transparency) / 100)
@@ -224,7 +218,8 @@ final class TimerView: NSView {
         (darkInk ? NSColor.white : NSColor.black).withAlphaComponent(hovered ? max(0.55, bgAlpha) : bgAlpha).setFill()
         NSBezierPath(roundedRect: bounds, xRadius: 14, yRadius: 14).fill()
 
-        // The clock fills the window, leaving room for the controls while they show.
+        // The running lap fills the window (leaving room for the controls while they show); what height is
+        // left holds the total and then the laps, newest first, as many as fit.
         let avail = NSRect(x: 4, y: hovered ? 28 : 4, width: bounds.width - 8,
                            height: bounds.height - (hovered ? 28 + 40 : 8))
         let text = fmt(watch.current)
@@ -232,37 +227,60 @@ final class TimerView: NSView {
         let ref = clockFont(font, 100)
         let refW = (template as NSString).size(withAttributes: [.font: ref]).width
         let cap = digitTop(ref) / 100
-        let showSub = avail.height >= 64
-        let subRatio: CGFloat = 0.16, gapRatio: CGFloat = 0.14
-        let perUnitH = cap + (showSub ? gapRatio + subRatio * 0.72 : 0)
-        var size = min(avail.width * 0.97 / (refW / 100), avail.height / perUnitH)
-        size = max(10, size)
+        let size = max(10, min(avail.width * 0.97 / (refW / 100), avail.height / cap))
         let f = clockFont(font, size)
+
+        let lineSize = max(11, min(size * 0.2, 30))
+        let lf = clockFont(font, lineSize)
+        let lineCap = digitTop(lf)
+        let step = lineSize * 1.3
+        let gap = max(6, size * 0.1)
+        var room = avail.height - cap * size
+        // Each line is (lap number or nil for the total, time).
+        var lines: [(String?, String)] = []
+        if room >= gap + lineCap {
+            lines.append((nil, fmt(watch.elapsed)))
+            room -= gap + lineCap
+            for (i, t) in watch.laps.enumerated().reversed() {
+                if room < step { break }
+                lines.append(("\(i + 1)", fmt(t)))
+                room -= step
+            }
+        }
 
         let ink = color.color
         let shadow = NSShadow()
-        let dark = darkInk
-        shadow.shadowColor = (dark ? NSColor.white : NSColor.black).withAlphaComponent(0.85)
+        shadow.shadowColor = (darkInk ? NSColor.white : NSColor.black).withAlphaComponent(0.85)
         shadow.shadowBlurRadius = max(3, size * 0.04)
         shadow.shadowOffset = .zero
 
-        let blockH = perUnitH * size
+        let blockH = cap * size + (lines.isEmpty ? 0 : gap + lineCap + CGFloat(lines.count - 1) * step)
         let top = avail.midY - blockH / 2
         let attrs: [NSAttributedString.Key: Any] = [.font: f, .foregroundColor: ink, .shadow: shadow]
         let w = (text as NSString).size(withAttributes: attrs).width
-        // In a flipped view a string is drawn from the top of its line box: lift it by the space above cap height.
+        // In a flipped view a string is drawn from the top of its line box: lift it by the space above the digits.
         (text as NSString).draw(at: NSPoint(x: bounds.midX - w / 2, y: top - (f.ascender - digitTop(f))), withAttributes: attrs)
 
-        guard showSub else { return }
-        var sf = clockFont(font, size * subRatio)
-        let sub = subText
-        let maxW = avail.width * 0.97
-        let sw0 = (sub as NSString).size(withAttributes: [.font: sf]).width
-        if sw0 > maxW { sf = clockFont(font, size * subRatio * maxW / sw0) }
-        let sattrs: [NSAttributedString.Key: Any] = [.font: sf, .foregroundColor: ink.withAlphaComponent(0.9), .shadow: shadow]
-        let sw = (sub as NSString).size(withAttributes: sattrs).width
-        let subTop = top + cap * size + gapRatio * size
-        (sub as NSString).draw(at: NSPoint(x: bounds.midX - sw / 2, y: subTop - (sf.ascender - digitTop(sf))), withAttributes: sattrs)
+        // A centred table: numbers right-aligned in one column, " · ", times right-aligned in the next,
+        // the total in the time column. Monospaced digits keep the columns straight.
+        let width = { (t: String) in (t as NSString).size(withAttributes: [.font: lf]).width }
+        let numW = lines.compactMap { $0.0 }.map(width).max() ?? 0
+        let sep = " · "
+        let sepW = numW > 0 ? width(sep) : 0
+        let timeW = lines.map { width($0.1) }.max() ?? 0
+        let right = bounds.midX + (numW + sepW + timeW) / 2
+        var y = top + cap * size + gap
+        for (k, line) in lines.enumerated() {
+            let la: [NSAttributedString.Key: Any] = [.font: lf, .foregroundColor: ink.withAlphaComponent(k == 0 ? 0.95 : 0.7), .shadow: shadow]
+            let baseY = y - (lf.ascender - lineCap)
+            (line.1 as NSString).draw(at: NSPoint(x: right - width(line.1), y: baseY), withAttributes: la)
+            if let n = line.0 {
+                let numRight = right - timeW - sepW
+                (n as NSString).draw(at: NSPoint(x: numRight - width(n), y: baseY), withAttributes: la)
+                (sep as NSString).draw(at: NSPoint(x: numRight, y: baseY), withAttributes: la)
+            }
+            y += step
+        }
     }
 
     override func layout() {
