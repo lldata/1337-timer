@@ -1,8 +1,5 @@
 /* Deep Fitness Timer */
 "Close (show it again from the stopwatch in the menu bar)" = "Закрити (знову показати через секундомір у смузі меню)";
-"Lap – Space, or Hyper+Space anywhere" = "Коло – пробіл, або Hyper+пробіл будь-де";
-"Start/pause – P, or Hyper+P anywhere" = "Старт/пауза – P, або Hyper+P будь-де";
-"Reset – R, or Hyper+R anywhere" = "Скинути – R, або Hyper+R будь-де";
 "Font and colour" = "Шрифт і колір";
 "Smaller" = "Менше";
 "Larger" = "Більше";
@@ -23,11 +20,13 @@
 "Cyan" = "Блакитний";
 "Black" = "Чорний";
 "taken" = "зайнято";
-"Hyper+Space" = "Hyper+пробіл";
-"⌃⇧Space" = "⌃⇧пробіл";
 "Lap" = "Коло";
 "Start/pause" = "Старт/пауза";
 "Reset" = "Скинути";
 "Show clock" = "Показати годинник";
 "Hide clock" = "Сховати годинник";
 "Quit Deep Fitness Timer" = "Вийти з Deep Fitness Timer";
+"Shortcut" = "Сполучення клавіш";
+"Record a new shortcut…" = "Записати нове сполучення…";
+"Press the new shortcut – Esc cancels" = "Натисніть нове сполучення – Esc скасовує";
+"Space" = "пробіл";

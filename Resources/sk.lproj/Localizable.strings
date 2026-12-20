@@ -1,8 +1,5 @@
 /* Deep Fitness Timer */
 "Close (show it again from the stopwatch in the menu bar)" = "Zavrieť (znova zobrazíte stopkami na lište ponúk)";
-"Lap – Space, or Hyper+Space anywhere" = "Kolo – medzerník, alebo všade Hyper+medzerník";
-"Start/pause – P, or Hyper+P anywhere" = "Štart/pauza – P, alebo všade Hyper+P";
-"Reset – R, or Hyper+R anywhere" = "Vynulovať – R, alebo všade Hyper+R";
 "Font and colour" = "Písmo a farba";
 "Smaller" = "Menšie";
 "Larger" = "Väčšie";
@@ -23,11 +20,13 @@
 "Cyan" = "Azúrová";
 "Black" = "Čierna";
 "taken" = "obsadené";
-"Hyper+Space" = "Hyper+medzerník";
-"⌃⇧Space" = "⌃⇧medzerník";
 "Lap" = "Kolo";
 "Start/pause" = "Štart/pauza";
 "Reset" = "Vynulovať";
 "Show clock" = "Zobraziť hodiny";
 "Hide clock" = "Skryť hodiny";
 "Quit Deep Fitness Timer" = "Ukončiť Deep Fitness Timer";
+"Shortcut" = "Skratka";
+"Record a new shortcut…" = "Nahrať novú skratku…";
+"Press the new shortcut – Esc cancels" = "Stlačte novú skratku – Esc zruší";
+"Space" = "medzerník";

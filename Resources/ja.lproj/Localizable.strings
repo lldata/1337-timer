@@ -1,8 +1,5 @@
 /* Deep Fitness Timer */
 "Close (show it again from the stopwatch in the menu bar)" = "閉じる（メニューバーのストップウォッチから再表示できます）";
-"Lap – Space, or Hyper+Space anywhere" = "ラップ – スペース、またはどこでも Hyper+スペース";
-"Start/pause – P, or Hyper+P anywhere" = "開始/一時停止 – P、またはどこでも Hyper+P";
-"Reset – R, or Hyper+R anywhere" = "リセット – R、またはどこでも Hyper+R";
 "Font and colour" = "フォントと色";
 "Smaller" = "小さく";
 "Larger" = "大きく";
@@ -23,11 +20,13 @@
 "Cyan" = "シアン";
 "Black" = "黒";
 "taken" = "使用中";
-"Hyper+Space" = "Hyper+スペース";
-"⌃⇧Space" = "⌃⇧スペース";
 "Lap" = "ラップ";
 "Start/pause" = "開始/一時停止";
 "Reset" = "リセット";
 "Show clock" = "時計を表示";
 "Hide clock" = "時計を隠す";
 "Quit Deep Fitness Timer" = "Deep Fitness Timer を終了";
+"Shortcut" = "ショートカット";
+"Record a new shortcut…" = "新しいショートカットを記録…";
+"Press the new shortcut – Esc cancels" = "新しいショートカットを押してください – Esc でキャンセル";
+"Space" = "スペース";

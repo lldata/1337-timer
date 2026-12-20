@@ -1,8 +1,5 @@
 /* Deep Fitness Timer */
 "Close (show it again from the stopwatch in the menu bar)" = "Kapat (menü çubuğundaki kronometreden yeniden göster)";
-"Lap – Space, or Hyper+Space anywhere" = "Tur – Boşluk, veya her yerde Hyper+Boşluk";
-"Start/pause – P, or Hyper+P anywhere" = "Başlat/duraklat – P, veya her yerde Hyper+P";
-"Reset – R, or Hyper+R anywhere" = "Sıfırla – R, veya her yerde Hyper+R";
 "Font and colour" = "Yazı tipi ve renk";
 "Smaller" = "Daha küçük";
 "Larger" = "Daha büyük";
@@ -23,11 +20,13 @@
 "Cyan" = "Camgöbeği";
 "Black" = "Siyah";
 "taken" = "kullanımda";
-"Hyper+Space" = "Hyper+Boşluk";
-"⌃⇧Space" = "⌃⇧Boşluk";
 "Lap" = "Tur";
 "Start/pause" = "Başlat/duraklat";
 "Reset" = "Sıfırla";
 "Show clock" = "Saati göster";
 "Hide clock" = "Saati gizle";
 "Quit Deep Fitness Timer" = "Deep Fitness Timer’dan çık";
+"Shortcut" = "Kısayol";
+"Record a new shortcut…" = "Yeni kısayol kaydet…";
+"Press the new shortcut – Esc cancels" = "Yeni kısayola basın – Esc iptal eder";
+"Space" = "Boşluk";

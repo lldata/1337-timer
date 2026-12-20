@@ -1,8 +1,5 @@
 /* Deep Fitness Timer */
 "Close (show it again from the stopwatch in the menu bar)" = "Tutup (tampilkan lagi dari stopwatch di bar menu)";
-"Lap – Space, or Hyper+Space anywhere" = "Putaran – Spasi, atau Hyper+Spasi di mana saja";
-"Start/pause – P, or Hyper+P anywhere" = "Mulai/jeda – P, atau Hyper+P di mana saja";
-"Reset – R, or Hyper+R anywhere" = "Atur ulang – R, atau Hyper+R di mana saja";
 "Font and colour" = "Font dan warna";
 "Smaller" = "Lebih kecil";
 "Larger" = "Lebih besar";
@@ -23,11 +20,13 @@
 "Cyan" = "Sian";
 "Black" = "Hitam";
 "taken" = "sudah dipakai";
-"Hyper+Space" = "Hyper+Spasi";
-"⌃⇧Space" = "⌃⇧Spasi";
 "Lap" = "Putaran";
 "Start/pause" = "Mulai/jeda";
 "Reset" = "Atur ulang";
 "Show clock" = "Tampilkan jam";
 "Hide clock" = "Sembunyikan jam";
 "Quit Deep Fitness Timer" = "Keluar dari Deep Fitness Timer";
+"Shortcut" = "Pintasan";
+"Record a new shortcut…" = "Rekam pintasan baru…";
+"Press the new shortcut – Esc cancels" = "Tekan pintasan baru – Esc untuk batal";
+"Space" = "Spasi";

@@ -151,6 +151,11 @@ final class TimerView: NSView {
     private var lapButton: IconButton!, goButton: IconButton!, resetButton: IconButton!
     private var gearButton: IconButton!, minusButton: IconButton!, plusButton: IconButton!
     var hovered = false { didSet { applyHover() } }
+    var shortcutTitle: () -> String = { "" }
+    var onRecordShortcut: () -> Void = {}
+    /// While set, the next key press goes here first; it answers whether it used the press.
+    var onKeyRecorded: ((NSEvent) -> Bool)?
+    var recordingHint: String? { didSet { needsDisplay = true } }
 
     private var font: FontChoice { fontChoices.first { $0.name == d.string(forKey: "font") } ?? fontChoices[0] }
     private var color: ColorChoice { colorChoices.first { $0.name == d.string(forKey: "color") } ?? colorChoices[0] }
@@ -173,9 +178,9 @@ final class TimerView: NSView {
         addSubview(close)
 
         let red = NSColor(red: 0.9, green: 0.28, blue: 0.18, alpha: 1)
-        lapButton = IconButton(.lap, fill: red, tip: L("Lap – Space, or Hyper+Space anywhere"), target: self, action: #selector(lap))
-        goButton = IconButton(.play, tip: L("Start/pause – P, or Hyper+P anywhere"), target: self, action: #selector(toggle))
-        resetButton = IconButton(.reset, tip: L("Reset – R, or Hyper+R anywhere"), target: self, action: #selector(reset))
+        lapButton = IconButton(.lap, fill: red, tip: "\(L("Lap")) – \(L("Space"))", target: self, action: #selector(lap))
+        goButton = IconButton(.play, tip: "\(L("Start/pause")) – P", target: self, action: #selector(toggle))
+        resetButton = IconButton(.reset, tip: "\(L("Reset")) – R", target: self, action: #selector(reset))
         let small = NSColor.white.withAlphaComponent(0.12)
         gearButton = IconButton(.gear, fill: small, tip: L("Font and colour"), target: self, action: #selector(showLook))
         minusButton = IconButton(.minus, fill: small, tip: L("Smaller"), target: self, action: #selector(smaller))
@@ -202,6 +207,8 @@ final class TimerView: NSView {
     }
 
     override func keyDown(with event: NSEvent) {
+        if let rec = onKeyRecorded { if rec(event) { return } }
+        if recordingHint != nil { NSSound.beep(); return }
         if !event.modifierFlags.intersection([.command, .control, .option]).isEmpty { return super.keyDown(with: event) }
         switch event.charactersIgnoringModifiers?.lowercased() {
         case " ": if !event.isARepeat { lap() }
@@ -281,6 +288,18 @@ final class TimerView: NSView {
             }
             y += step
         }
+
+        if let hint = recordingHint {
+            NSColor.black.withAlphaComponent(0.8).setFill()
+            NSBezierPath(roundedRect: bounds, xRadius: 14, yRadius: 14).fill()
+            let p = NSMutableParagraphStyle(); p.alignment = .center
+            let ha: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: max(12, min(bounds.height / 7, 20)), weight: .semibold),
+                                                     .foregroundColor: NSColor.white, .paragraphStyle: p]
+            let r = bounds.insetBy(dx: 12, dy: 0)
+            let h = (hint as NSString).boundingRect(with: r.size, options: .usesLineFragmentOrigin, attributes: ha).height
+            (hint as NSString).draw(with: NSRect(x: r.minX, y: bounds.midY - h / 2, width: r.width, height: h),
+                                    options: .usesLineFragmentOrigin, attributes: ha)
+        }
     }
 
     override func layout() {
@@ -354,10 +373,18 @@ final class TimerView: NSView {
         }
         alphaItem.submenu = am
         m.addItem(alphaItem)
+        m.addItem(.separator())
+        let sc = NSMenuItem(title: "\(L("Shortcut")): \(shortcutTitle())", action: nil, keyEquivalent: "")
+        sc.isEnabled = false
+        m.addItem(sc)
+        let rec = NSMenuItem(title: L("Record a new shortcut…"), action: #selector(recordShortcut), keyEquivalent: "")
+        rec.target = self
+        m.addItem(rec)
         m.popUp(positioning: nil, at: NSPoint(x: 0, y: gearButton.bounds.height + 4), in: gearButton)
     }
 
     @objc func pickFont(_ i: NSMenuItem) { d.set(i.representedObject as? String, forKey: "font"); needsDisplay = true }
+    @objc func recordShortcut() { onRecordShortcut() }
     @objc func pickTransparency(_ i: NSMenuItem) { d.set(i.tag, forKey: "bgTransparency"); needsDisplay = true }
     @objc func pickColor(_ i: NSMenuItem) { d.set(i.representedObject as? String, forKey: "color"); needsDisplay = true }
 

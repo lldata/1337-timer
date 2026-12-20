@@ -1,8 +1,5 @@
 /* Deep Fitness Timer */
 "Close (show it again from the stopwatch in the menu bar)" = "إغلاق (أظهِره مجددًا من ساعة الإيقاف في شريط القوائم)";
-"Lap – Space, or Hyper+Space anywhere" = "لفة – مسافة، أو Hyper+مسافة في أي مكان";
-"Start/pause – P, or Hyper+P anywhere" = "بدء/إيقاف مؤقت – P، أو Hyper+P في أي مكان";
-"Reset – R, or Hyper+R anywhere" = "إعادة تعيين – R، أو Hyper+R في أي مكان";
 "Font and colour" = "الخط واللون";
 "Smaller" = "أصغر";
 "Larger" = "أكبر";
@@ -23,11 +20,13 @@
 "Cyan" = "سماوي";
 "Black" = "أسود";
 "taken" = "مستخدَم";
-"Hyper+Space" = "Hyper+مسافة";
-"⌃⇧Space" = "⌃⇧مسافة";
 "Lap" = "لفة";
 "Start/pause" = "بدء/إيقاف مؤقت";
 "Reset" = "إعادة تعيين";
 "Show clock" = "إظهار الساعة";
 "Hide clock" = "إخفاء الساعة";
 "Quit Deep Fitness Timer" = "إنهاء Deep Fitness Timer";
+"Shortcut" = "الاختصار";
+"Record a new shortcut…" = "تسجيل اختصار جديد…";
+"Press the new shortcut – Esc cancels" = "اضغط الاختصار الجديد – Esc للإلغاء";
+"Space" = "مسافة";

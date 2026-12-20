@@ -1,8 +1,5 @@
 /* Deep Fitness Timer */
 "Close (show it again from the stopwatch in the menu bar)" = "ปิด (แสดงอีกครั้งได้จากนาฬิกาจับเวลาในแถบเมนู)";
-"Lap – Space, or Hyper+Space anywhere" = "รอบ – Space หรือ Hyper+Space จากทุกที่";
-"Start/pause – P, or Hyper+P anywhere" = "เริ่ม/หยุดชั่วคราว – P หรือ Hyper+P จากทุกที่";
-"Reset – R, or Hyper+R anywhere" = "รีเซ็ต – R หรือ Hyper+R จากทุกที่";
 "Font and colour" = "ฟอนต์และสี";
 "Smaller" = "เล็กลง";
 "Larger" = "ใหญ่ขึ้น";
@@ -23,11 +20,13 @@
 "Cyan" = "ฟ้าอมเขียว";
 "Black" = "ดำ";
 "taken" = "ถูกใช้อยู่";
-"Hyper+Space" = "Hyper+Space";
-"⌃⇧Space" = "⌃⇧Space";
 "Lap" = "รอบ";
 "Start/pause" = "เริ่ม/หยุดชั่วคราว";
 "Reset" = "รีเซ็ต";
 "Show clock" = "แสดงนาฬิกา";
 "Hide clock" = "ซ่อนนาฬิกา";
 "Quit Deep Fitness Timer" = "ออกจาก Deep Fitness Timer";
+"Shortcut" = "ปุ่มลัด";
+"Record a new shortcut…" = "บันทึกปุ่มลัดใหม่…";
+"Press the new shortcut – Esc cancels" = "กดปุ่มลัดใหม่ – Esc เพื่อยกเลิก";
+"Space" = "Space";

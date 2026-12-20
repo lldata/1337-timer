@@ -1,8 +1,5 @@
 /* Deep Fitness Timer */
 "Close (show it again from the stopwatch in the menu bar)" = "關閉（可從選單列的碼錶再次顯示）";
-"Lap – Space, or Hyper+Space anywhere" = "計圈 – 空白鍵，或在任何地方按 Hyper+空白鍵";
-"Start/pause – P, or Hyper+P anywhere" = "開始/暫停 – P，或在任何地方按 Hyper+P";
-"Reset – R, or Hyper+R anywhere" = "重置 – R，或在任何地方按 Hyper+R";
 "Font and colour" = "字體和顏色";
 "Smaller" = "縮小";
 "Larger" = "放大";
@@ -23,11 +20,13 @@
 "Cyan" = "青色";
 "Black" = "黑色";
 "taken" = "已被佔用";
-"Hyper+Space" = "Hyper+空白鍵";
-"⌃⇧Space" = "⌃⇧空白鍵";
 "Lap" = "計圈";
 "Start/pause" = "開始/暫停";
 "Reset" = "重置";
 "Show clock" = "顯示時鐘";
 "Hide clock" = "隱藏時鐘";
 "Quit Deep Fitness Timer" = "結束 Deep Fitness Timer";
+"Shortcut" = "快速鍵";
+"Record a new shortcut…" = "錄製新的快速鍵…";
+"Press the new shortcut – Esc cancels" = "按下新的快速鍵 – 按 Esc 取消";
+"Space" = "空白鍵";

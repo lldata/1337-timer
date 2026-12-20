@@ -15,7 +15,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleDevelopmentRegion</key><string>en</string>
   <key>CFBundleName</key><string>Deep Fitness Timer</string>
   <key>CFBundleDisplayName</key><string>Deep Fitness Timer</string>
-  <key>CFBundleIdentifier</key><string>local.deepfitness.timer</string>
+  <key>CFBundleIdentifier</key><string>dk.lldata.DeepFitnessTimer</string>
   <key>CFBundleExecutable</key><string>DeepFitnessTimer</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>1.0</string>
@@ -25,5 +25,5 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
 PLIST
-codesign --force --sign - "$APP" >/dev/null
+codesign --force --sign - --entitlements DeepFitnessTimer.entitlements "$APP" >/dev/null
 echo "Built $PWD/$APP"

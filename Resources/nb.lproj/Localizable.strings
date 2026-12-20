@@ -1,8 +1,5 @@
 /* Deep Fitness Timer */
 "Close (show it again from the stopwatch in the menu bar)" = "Lukk (vis igjen fra stoppeklokken i menylinjen)";
-"Lap – Space, or Hyper+Space anywhere" = "Runde – mellomrom, eller Hyper+mellomrom overalt";
-"Start/pause – P, or Hyper+P anywhere" = "Start/pause – P, eller Hyper+P overalt";
-"Reset – R, or Hyper+R anywhere" = "Nullstill – R, eller Hyper+R overalt";
 "Font and colour" = "Skrift og farge";
 "Smaller" = "Mindre";
 "Larger" = "Større";
@@ -23,11 +20,13 @@
 "Cyan" = "Cyan";
 "Black" = "Svart";
 "taken" = "opptatt";
-"Hyper+Space" = "Hyper+mellomrom";
-"⌃⇧Space" = "⌃⇧mellomrom";
 "Lap" = "Runde";
 "Start/pause" = "Start/pause";
 "Reset" = "Nullstill";
 "Show clock" = "Vis klokken";
 "Hide clock" = "Skjul klokken";
 "Quit Deep Fitness Timer" = "Avslutt Deep Fitness Timer";
+"Shortcut" = "Snarvei";
+"Record a new shortcut…" = "Ta opp ny snarvei …";
+"Press the new shortcut – Esc cancels" = "Trykk den nye snarveien – Esc avbryter";
+"Space" = "mellomrom";

@@ -1,8 +1,5 @@
 /* Deep Fitness Timer */
 "Close (show it again from the stopwatch in the menu bar)" = "סגירה (להצגה מחדש דרך שעון העצר בשורת התפריטים)";
-"Lap – Space, or Hyper+Space anywhere" = "הקפה – רווח, או Hyper+רווח מכל מקום";
-"Start/pause – P, or Hyper+P anywhere" = "התחלה/השהיה – P, או Hyper+P מכל מקום";
-"Reset – R, or Hyper+R anywhere" = "איפוס – R, או Hyper+R מכל מקום";
 "Font and colour" = "גופן וצבע";
 "Smaller" = "קטן יותר";
 "Larger" = "גדול יותר";
@@ -23,11 +20,13 @@
 "Cyan" = "ציאן";
 "Black" = "שחור";
 "taken" = "תפוס";
-"Hyper+Space" = "Hyper+רווח";
-"⌃⇧Space" = "⌃⇧רווח";
 "Lap" = "הקפה";
 "Start/pause" = "התחלה/השהיה";
 "Reset" = "איפוס";
 "Show clock" = "הצגת השעון";
 "Hide clock" = "הסתרת השעון";
 "Quit Deep Fitness Timer" = "יציאה מ-Deep Fitness Timer";
+"Shortcut" = "קיצור מקשים";
+"Record a new shortcut…" = "הקלטת קיצור חדש…";
+"Press the new shortcut – Esc cancels" = "יש להקיש את הקיצור החדש – Esc לביטול";
+"Space" = "רווח";

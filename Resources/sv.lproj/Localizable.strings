@@ -1,8 +1,5 @@
 /* Deep Fitness Timer */
 "Close (show it again from the stopwatch in the menu bar)" = "Stäng (visa igen från stoppuret i menyraden)";
-"Lap – Space, or Hyper+Space anywhere" = "Varv – mellanslag, eller Hyper+mellanslag överallt";
-"Start/pause – P, or Hyper+P anywhere" = "Starta/pausa – P, eller Hyper+P överallt";
-"Reset – R, or Hyper+R anywhere" = "Nollställ – R, eller Hyper+R överallt";
 "Font and colour" = "Typsnitt och färg";
 "Smaller" = "Mindre";
 "Larger" = "Större";
@@ -23,11 +20,13 @@
 "Cyan" = "Cyan";
 "Black" = "Svart";
 "taken" = "upptagen";
-"Hyper+Space" = "Hyper+mellanslag";
-"⌃⇧Space" = "⌃⇧mellanslag";
 "Lap" = "Varv";
 "Start/pause" = "Starta/pausa";
 "Reset" = "Nollställ";
 "Show clock" = "Visa klockan";
 "Hide clock" = "Göm klockan";
 "Quit Deep Fitness Timer" = "Avsluta Deep Fitness Timer";
+"Shortcut" = "Kortkommando";
+"Record a new shortcut…" = "Spela in nytt kortkommando …";
+"Press the new shortcut – Esc cancels" = "Tryck på det nya kortkommandot – Esc avbryter";
+"Space" = "mellanslag";

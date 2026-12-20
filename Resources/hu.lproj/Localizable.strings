@@ -1,8 +1,5 @@
 /* Deep Fitness Timer */
 "Close (show it again from the stopwatch in the menu bar)" = "Bezárás (a menüsor stopperével jeleníthető meg újra)";
-"Lap – Space, or Hyper+Space anywhere" = "Kör – szóköz, vagy bárhol Hyper+szóköz";
-"Start/pause – P, or Hyper+P anywhere" = "Indítás/szünet – P, vagy bárhol Hyper+P";
-"Reset – R, or Hyper+R anywhere" = "Nullázás – R, vagy bárhol Hyper+R";
 "Font and colour" = "Betűtípus és szín";
 "Smaller" = "Kisebb";
 "Larger" = "Nagyobb";
@@ -23,11 +20,13 @@
 "Cyan" = "Cián";
 "Black" = "Fekete";
 "taken" = "foglalt";
-"Hyper+Space" = "Hyper+szóköz";
-"⌃⇧Space" = "⌃⇧szóköz";
 "Lap" = "Kör";
 "Start/pause" = "Indítás/szünet";
 "Reset" = "Nullázás";
 "Show clock" = "Óra megjelenítése";
 "Hide clock" = "Óra elrejtése";
 "Quit Deep Fitness Timer" = "Kilépés a Deep Fitness Timerből";
+"Shortcut" = "Billentyűparancs";
+"Record a new shortcut…" = "Új billentyűparancs rögzítése…";
+"Press the new shortcut – Esc cancels" = "Nyomja le az új billentyűparancsot – Esc: mégse";
+"Space" = "szóköz";

@@ -1,8 +1,5 @@
 /* Deep Fitness Timer */
 "Close (show it again from the stopwatch in the menu bar)" = "Sulje (näytä uudelleen valikkorivin sekuntikellosta)";
-"Lap – Space, or Hyper+Space anywhere" = "Kierros – välilyönti, tai Hyper+välilyönti kaikkialla";
-"Start/pause – P, or Hyper+P anywhere" = "Käynnistä/tauko – P, tai Hyper+P kaikkialla";
-"Reset – R, or Hyper+R anywhere" = "Nollaa – R, tai Hyper+R kaikkialla";
 "Font and colour" = "Fontti ja väri";
 "Smaller" = "Pienempi";
 "Larger" = "Suurempi";
@@ -23,11 +20,13 @@
 "Cyan" = "Syaani";
 "Black" = "Musta";
 "taken" = "varattu";
-"Hyper+Space" = "Hyper+välilyönti";
-"⌃⇧Space" = "⌃⇧välilyönti";
 "Lap" = "Kierros";
 "Start/pause" = "Käynnistä/tauko";
 "Reset" = "Nollaa";
 "Show clock" = "Näytä kello";
 "Hide clock" = "Piilota kello";
 "Quit Deep Fitness Timer" = "Lopeta Deep Fitness Timer";
+"Shortcut" = "Pikanäppäin";
+"Record a new shortcut…" = "Tallenna uusi pikanäppäin…";
+"Press the new shortcut – Esc cancels" = "Paina uutta pikanäppäintä – Esc peruu";
+"Space" = "välilyönti";

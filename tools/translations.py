@@ -43,13 +43,63 @@ T["es-419"] = T["es"].replace("Tipo de letra y color","Fuente y color").replace(
 brit = "|".join(KEYS)
 T["en-GB"] = brit; T["en-AU"] = brit
 T["en"] = brit.replace("Font and colour","Font and color").replace("|Colour|","|Color|")
+# Later keys: (Shortcut, Record a new shortcut…, Press the new shortcut – Esc cancels); "Space" comes from "Hyper+Space".
+NEW_KEYS = ["Shortcut", "Record a new shortcut…", "Press the new shortcut – Esc cancels"]
+NEW = {
+"da":"Genvej|Optag ny genvej…|Tryk den nye genvej – Esc fortryder",
+"de":"Kurzbefehl|Neuen Kurzbefehl aufnehmen …|Neuen Kurzbefehl drücken – Esc bricht ab",
+"fr":"Raccourci|Enregistrer un nouveau raccourci…|Appuyez sur le nouveau raccourci – Échap pour annuler",
+"es":"Atajo|Grabar un atajo nuevo…|Pulsa el atajo nuevo – Esc para cancelar",
+"es-419":"Atajo|Grabar un atajo nuevo…|Presiona el atajo nuevo – Esc para cancelar",
+"it":"Abbreviazione|Registra una nuova abbreviazione…|Premi la nuova abbreviazione – Esc per annullare",
+"nl":"Toetscombinatie|Nieuwe toetscombinatie opnemen…|Druk op de nieuwe toetscombinatie – Esc annuleert",
+"sv":"Kortkommando|Spela in nytt kortkommando …|Tryck på det nya kortkommandot – Esc avbryter",
+"nb":"Snarvei|Ta opp ny snarvei …|Trykk den nye snarveien – Esc avbryter",
+"fi":"Pikanäppäin|Tallenna uusi pikanäppäin…|Paina uutta pikanäppäintä – Esc peruu",
+"pt-BR":"Atalho|Gravar novo atalho…|Pressione o novo atalho – Esc cancela",
+"pt-PT":"Atalho|Gravar novo atalho…|Prima o novo atalho – Esc cancela",
+"pl":"Skrót|Nagraj nowy skrót…|Naciśnij nowy skrót – Esc anuluje",
+"cs":"Zkratka|Nahrát novou zkratku…|Stiskněte novou zkratku – Esc zruší",
+"sk":"Skratka|Nahrať novú skratku…|Stlačte novú skratku – Esc zruší",
+"hu":"Billentyűparancs|Új billentyűparancs rögzítése…|Nyomja le az új billentyűparancsot – Esc: mégse",
+"ro":"Scurtătură|Înregistrează o scurtătură nouă…|Apasă scurtătura nouă – Esc anulează",
+"hr":"Prečac|Snimi novi prečac…|Pritisnite novi prečac – Esc poništava",
+"sl":"Bližnjica|Posnemi novo bližnjico …|Pritisnite novo bližnjico – Esc prekliče",
+"ca":"Drecera|Enregistra una drecera nova…|Prem la drecera nova – Esc per cancel·lar",
+"ru":"Сочетание клавиш|Записать новое сочетание…|Нажмите новое сочетание – Esc для отмены",
+"uk":"Сполучення клавіш|Записати нове сполучення…|Натисніть нове сполучення – Esc скасовує",
+"el":"Συντόμευση|Καταγραφή νέας συντόμευσης…|Πατήστε τη νέα συντόμευση – Esc για ακύρωση",
+"tr":"Kısayol|Yeni kısayol kaydet…|Yeni kısayola basın – Esc iptal eder",
+"ar":"الاختصار|تسجيل اختصار جديد…|اضغط الاختصار الجديد – Esc للإلغاء",
+"he":"קיצור מקשים|הקלטת קיצור חדש…|יש להקיש את הקיצור החדש – Esc לביטול",
+"hi":"शॉर्टकट|नया शॉर्टकट रिकॉर्ड करें…|नया शॉर्टकट दबाएँ – रद्द करने के लिए Esc",
+"th":"ปุ่มลัด|บันทึกปุ่มลัดใหม่…|กดปุ่มลัดใหม่ – Esc เพื่อยกเลิก",
+"vi":"Phím tắt|Ghi phím tắt mới…|Nhấn phím tắt mới – Esc để hủy",
+"id":"Pintasan|Rekam pintasan baru…|Tekan pintasan baru – Esc untuk batal",
+"ms":"Pintasan|Rakam pintasan baharu…|Tekan pintasan baharu – Esc untuk batal",
+"ja":"ショートカット|新しいショートカットを記録…|新しいショートカットを押してください – Esc でキャンセル",
+"ko":"단축키|새 단축키 기록…|새 단축키를 누르십시오 – Esc로 취소",
+"zh-Hans":"快捷键|录制新快捷键…|按下新快捷键 – 按 Esc 取消",
+"zh-Hant":"快速鍵|錄製新的快速鍵…|按下新的快速鍵 – 按 Esc 取消",
+}
+NEW["fr-CA"] = NEW["fr"]; NEW["zh-HK"] = NEW["zh-Hant"]
+for e in ("en", "en-GB", "en-AU"): NEW[e] = "|".join(NEW_KEYS)
+# Keys no longer used by the app.
+DROP = {"Lap – Space, or Hyper+Space anywhere", "Start/pause – P, or Hyper+P anywhere", "Reset – R, or Hyper+R anywhere", "Hyper+Space", "⌃⇧Space"}
+
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Resources")
 esc = lambda x: x.replace("\\","\\\\").replace('"','\\"')
 for lang, line in T.items():
     vals = line.split("|")
     assert len(vals) == len(KEYS), (lang, len(vals))
+    pairs = dict(zip(KEYS, vals))
+    space = pairs["Hyper+Space"].split("+", 1)[1]
+    extra = NEW[lang].split("|")
+    assert len(extra) == len(NEW_KEYS), lang
+    keys = [k for k in KEYS if k not in DROP] + NEW_KEYS + ["Space"]
+    vals = [pairs[k] for k in KEYS if k not in DROP] + extra + [space]
     d = os.path.join(out, lang + ".lproj"); os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, "Localizable.strings"), "w", encoding="utf-8") as f:
         f.write("/* Deep Fitness Timer */\n")
-        for k, v in zip(KEYS, vals): f.write(f'"{esc(k)}" = "{esc(v)}";\n')
+        for k, v in zip(keys, vals): f.write(f'"{esc(k)}" = "{esc(v)}";\n')
 print(len(T), "languages")

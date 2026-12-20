@@ -1,8 +1,5 @@
 /* Deep Fitness Timer */
 "Close (show it again from the stopwatch in the menu bar)" = "Κλείσιμο (εμφανίστε ξανά από το χρονόμετρο στη γραμμή μενού)";
-"Lap – Space, or Hyper+Space anywhere" = "Γύρος – Διάστημα, ή Hyper+Διάστημα παντού";
-"Start/pause – P, or Hyper+P anywhere" = "Έναρξη/παύση – P, ή Hyper+P παντού";
-"Reset – R, or Hyper+R anywhere" = "Επαναφορά – R, ή Hyper+R παντού";
 "Font and colour" = "Γραμματοσειρά και χρώμα";
 "Smaller" = "Μικρότερο";
 "Larger" = "Μεγαλύτερο";
@@ -23,11 +20,13 @@
 "Cyan" = "Κυανό";
 "Black" = "Μαύρο";
 "taken" = "σε χρήση";
-"Hyper+Space" = "Hyper+Διάστημα";
-"⌃⇧Space" = "⌃⇧Διάστημα";
 "Lap" = "Γύρος";
 "Start/pause" = "Έναρξη/παύση";
 "Reset" = "Επαναφορά";
 "Show clock" = "Εμφάνιση ρολογιού";
 "Hide clock" = "Απόκρυψη ρολογιού";
 "Quit Deep Fitness Timer" = "Έξοδος από Deep Fitness Timer";
+"Shortcut" = "Συντόμευση";
+"Record a new shortcut…" = "Καταγραφή νέας συντόμευσης…";
+"Press the new shortcut – Esc cancels" = "Πατήστε τη νέα συντόμευση – Esc για ακύρωση";
+"Space" = "Διάστημα";

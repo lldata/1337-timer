@@ -1,11 +1,12 @@
 // Deep Fitness Timer: a transparent stopwatch with laps that floats above every
-// app, full-screen spaces included. Built with build.sh (swiftc, no Xcode project).
+// app, full-screen spaces included. Built by build.sh or Xcode from DeepFitnessTimer.xcodeproj.
 import AppKit
 import Carbon.HIToolbox
 
 // MARK: - Global hot keys (Carbon: works without Accessibility permission)
 
 var hotKeyHandlers: [UInt32: () -> Void] = [:]
+var hotKeyRefs: [UInt32: EventHotKeyRef] = [:]
 
 func installHotKeyHandler() {
     var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
@@ -23,12 +24,54 @@ func installHotKeyHandler() {
 func registerHotKey(id: UInt32, keyCode: Int, mods: Int, _ f: @escaping () -> Void) -> Bool {
     var ref: EventHotKeyRef?
     let hkID = EventHotKeyID(signature: OSType(0x4446_5452), id: id) // 'DFTR'
+    if let old = hotKeyRefs.removeValue(forKey: id) { UnregisterEventHotKey(old) }
     let st = RegisterEventHotKey(UInt32(keyCode), UInt32(mods), hkID, GetApplicationEventTarget(), 0, &ref)
-    if st == noErr { hotKeyHandlers[id] = f }
+    if st == noErr, let ref { hotKeyHandlers[id] = f; hotKeyRefs[id] = ref }
     return st == noErr
 }
 
-let hyper = cmdKey | controlKey | optionKey | shiftKey
+/// The global shortcut for a lap, chosen by the person; pause and reset use its modifiers with P and R.
+struct Shortcut {
+    var keyCode: Int
+    var mods: Int       // Carbon modifier mask
+    var key: String     // what the key is called, "Space" for the space bar
+
+    static let standard = Shortcut(keyCode: kVK_Space, mods: controlKey | shiftKey, key: "Space")
+
+    static func load() -> Shortcut {
+        let d = UserDefaults.standard
+        guard d.object(forKey: "lapKeyCode") != nil, let key = d.string(forKey: "lapKey") else { return .standard }
+        return Shortcut(keyCode: d.integer(forKey: "lapKeyCode"), mods: d.integer(forKey: "lapMods"), key: key)
+    }
+
+    func save() {
+        let d = UserDefaults.standard
+        d.set(keyCode, forKey: "lapKeyCode"); d.set(mods, forKey: "lapMods"); d.set(key, forKey: "lapKey")
+    }
+
+    /// From a key press with at least one of ⌃ ⌥ ⌘, so plain typing is never taken.
+    init?(event: NSEvent) {
+        let f = event.modifierFlags
+        guard !f.intersection([.control, .option, .command]).isEmpty else { return nil }
+        var m = 0
+        if f.contains(.control) { m |= controlKey }
+        if f.contains(.option) { m |= optionKey }
+        if f.contains(.shift) { m |= shiftKey }
+        if f.contains(.command) { m |= cmdKey }
+        let k = Int(event.keyCode)
+        self.init(keyCode: k, mods: m, key: k == kVK_Space ? "Space" : (event.charactersIgnoringModifiers ?? "?").uppercased())
+    }
+
+    init(keyCode: Int, mods: Int, key: String) { self.keyCode = keyCode; self.mods = mods; self.key = key }
+
+    var modsText: String {
+        let hyper = cmdKey | controlKey | optionKey | shiftKey
+        if mods & hyper == hyper { return "Hyper+" }
+        return (mods & controlKey != 0 ? "⌃" : "") + (mods & optionKey != 0 ? "⌥" : "")
+            + (mods & shiftKey != 0 ? "⇧" : "") + (mods & cmdKey != 0 ? "⌘" : "")
+    }
+    var text: String { modsText + (key == "Space" ? L("Space") : key) }
+}
 
 // MARK: - App
 
@@ -38,6 +81,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     var view: TimerView!
     var status: NSStatusItem!
     var shortcutInfo = ""
+    var shortcut = Shortcut.load()
 
     func applicationDidFinishLaunching(_ note: Notification) {
         panel = Panel(contentRect: NSRect(x: 0, y: 0, width: 300, height: 150),
@@ -54,6 +98,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         panel.minSize = NSSize(width: 140, height: 70)
         view = TimerView(watch: watch)
         view.onChange = { [weak self] in self?.refreshStatus() }
+        view.shortcutTitle = { [weak self] in self?.shortcut.text ?? "" }
+        view.onRecordShortcut = { [weak self] in self?.recordShortcut() }
         panel.contentView = view
         if !panel.setFrameUsingName("DFTimerPanel"), let s = NSScreen.main?.visibleFrame {
             panel.setFrameOrigin(NSPoint(x: s.maxX - 320, y: s.maxY - 170))
@@ -62,18 +108,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         panel.orderFrontRegardless()
 
         installHotKeyHandler()
-        let lapOK = registerHotKey(id: 1, keyCode: kVK_Space, mods: hyper) { [weak self] in self?.view.lap() }
-        registerHotKey(id: 2, keyCode: kVK_ANSI_P, mods: hyper) { [weak self] in self?.view.toggle() }
-        registerHotKey(id: 3, keyCode: kVK_ANSI_R, mods: hyper) { [weak self] in self?.view.reset() }
-        let fbOK = registerHotKey(id: 4, keyCode: kVK_Space, mods: controlKey | shiftKey) { [weak self] in self?.view.lap() }
-        let taken = "✗ " + L("taken")
-        shortcutInfo = "\(L("Hyper+Space")): \(lapOK ? "✓" : taken)  ·  \(L("⌃⇧Space")): \(fbOK ? "✓" : taken)"
-        NSLog("DFTimer shortcuts: %@", shortcutInfo)
-
         status = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         status.button?.image = NSImage(systemSymbolName: "stopwatch", accessibilityDescription: "Deep Fitness Timer")
         status.button?.imagePosition = .imageLeading
-        buildMenu()
+        registerShortcuts()
 
         let t = Timer(timeInterval: 0.2, repeats: true) { [weak self] _ in
             guard let self, self.watch.running else { return }
@@ -83,6 +121,39 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         RunLoop.main.add(t, forMode: .common)
         view.refresh()
         refreshStatus()
+    }
+
+    private func registerShortcuts() {
+        let s = shortcut
+        let lapOK = registerHotKey(id: 1, keyCode: s.keyCode, mods: s.mods) { [weak self] in self?.view.lap() }
+        registerHotKey(id: 2, keyCode: kVK_ANSI_P, mods: s.mods) { [weak self] in self?.view.toggle() }
+        registerHotKey(id: 3, keyCode: kVK_ANSI_R, mods: s.mods) { [weak self] in self?.view.reset() }
+        shortcutInfo = "\(L("Lap")): \(s.text) " + (lapOK ? "✓" : "✗ " + L("taken"))
+            + "  ·  \(s.modsText)P  ·  \(s.modsText)R"
+        NSLog("DFTimer shortcuts: %@", shortcutInfo)
+        buildMenu()
+    }
+
+    /// The clock takes the keyboard and waits for the next shortcut; Esc keeps the old one.
+    func recordShortcut() {
+        panel.makeKeyAndOrderFront(nil)
+        panel.makeFirstResponder(view)
+        view.recordingHint = L("Press the new shortcut – Esc cancels")
+        view.onKeyRecorded = { [weak self] e in
+            guard let self else { return false }
+            if e.keyCode == UInt16(kVK_Escape) { self.endRecording(); return true }
+            guard let s = Shortcut(event: e) else { return false }
+            self.shortcut = s
+            s.save()
+            self.registerShortcuts()
+            self.endRecording()
+            return true
+        }
+    }
+
+    private func endRecording() {
+        view.recordingHint = nil
+        view.onKeyRecorded = nil
     }
 
     private func buildMenu() {

@@ -1,8 +1,5 @@
 /* Deep Fitness Timer */
 "Close (show it again from the stopwatch in the menu bar)" = "Tanca (torna-ho a mostrar des del cronòmetre de la barra de menús)";
-"Lap – Space, or Hyper+Space anywhere" = "Volta – Espai, o Hyper+Espai a qualsevol lloc";
-"Start/pause – P, or Hyper+P anywhere" = "Inicia/pausa – P, o Hyper+P a qualsevol lloc";
-"Reset – R, or Hyper+R anywhere" = "Restableix – R, o Hyper+R a qualsevol lloc";
 "Font and colour" = "Tipus de lletra i color";
 "Smaller" = "Més petit";
 "Larger" = "Més gran";
@@ -23,11 +20,13 @@
 "Cyan" = "Cian";
 "Black" = "Negre";
 "taken" = "en ús";
-"Hyper+Space" = "Hyper+Espai";
-"⌃⇧Space" = "⌃⇧Espai";
 "Lap" = "Volta";
 "Start/pause" = "Inicia/pausa";
 "Reset" = "Restableix";
 "Show clock" = "Mostra el rellotge";
 "Hide clock" = "Amaga el rellotge";
 "Quit Deep Fitness Timer" = "Surt de Deep Fitness Timer";
+"Shortcut" = "Drecera";
+"Record a new shortcut…" = "Enregistra una drecera nova…";
+"Press the new shortcut – Esc cancels" = "Prem la drecera nova – Esc per cancel·lar";
+"Space" = "Espai";

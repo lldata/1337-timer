@@ -1,8 +1,5 @@
 /* Deep Fitness Timer */
 "Close (show it again from the stopwatch in the menu bar)" = "닫기(메뉴 막대의 스톱워치에서 다시 표시)";
-"Lap – Space, or Hyper+Space anywhere" = "랩 – Space, 또는 어디서나 Hyper+Space";
-"Start/pause – P, or Hyper+P anywhere" = "시작/일시정지 – P, 또는 어디서나 Hyper+P";
-"Reset – R, or Hyper+R anywhere" = "재설정 – R, 또는 어디서나 Hyper+R";
 "Font and colour" = "서체 및 색상";
 "Smaller" = "작게";
 "Larger" = "크게";
@@ -23,11 +20,13 @@
 "Cyan" = "청록색";
 "Black" = "검은색";
 "taken" = "사용 중";
-"Hyper+Space" = "Hyper+Space";
-"⌃⇧Space" = "⌃⇧Space";
 "Lap" = "랩";
 "Start/pause" = "시작/일시정지";
 "Reset" = "재설정";
 "Show clock" = "시계 보기";
 "Hide clock" = "시계 가리기";
 "Quit Deep Fitness Timer" = "Deep Fitness Timer 종료";
+"Shortcut" = "단축키";
+"Record a new shortcut…" = "새 단축키 기록…";
+"Press the new shortcut – Esc cancels" = "새 단축키를 누르십시오 – Esc로 취소";
+"Space" = "Space";

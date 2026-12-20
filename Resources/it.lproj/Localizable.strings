@@ -1,8 +1,5 @@
 /* Deep Fitness Timer */
 "Close (show it again from the stopwatch in the menu bar)" = "Chiudi (mostralo di nuovo dal cronometro nella barra dei menu)";
-"Lap – Space, or Hyper+Space anywhere" = "Giro – Spazio, o Hyper+Spazio ovunque";
-"Start/pause – P, or Hyper+P anywhere" = "Avvia/pausa – P, o Hyper+P ovunque";
-"Reset – R, or Hyper+R anywhere" = "Azzera – R, o Hyper+R ovunque";
 "Font and colour" = "Font e colore";
 "Smaller" = "Più piccolo";
 "Larger" = "Più grande";
@@ -23,11 +20,13 @@
 "Cyan" = "Ciano";
 "Black" = "Nero";
 "taken" = "già in uso";
-"Hyper+Space" = "Hyper+Spazio";
-"⌃⇧Space" = "⌃⇧Spazio";
 "Lap" = "Giro";
 "Start/pause" = "Avvia/pausa";
 "Reset" = "Azzera";
 "Show clock" = "Mostra orologio";
 "Hide clock" = "Nascondi orologio";
 "Quit Deep Fitness Timer" = "Esci da Deep Fitness Timer";
+"Shortcut" = "Abbreviazione";
+"Record a new shortcut…" = "Registra una nuova abbreviazione…";
+"Press the new shortcut – Esc cancels" = "Premi la nuova abbreviazione – Esc per annullare";
+"Space" = "Spazio";

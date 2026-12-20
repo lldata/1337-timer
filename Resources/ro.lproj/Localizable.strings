@@ -1,8 +1,5 @@
 /* Deep Fitness Timer */
 "Close (show it again from the stopwatch in the menu bar)" = "Închide (reafișează din cronometrul din bara de meniu)";
-"Lap – Space, or Hyper+Space anywhere" = "Tur – Spațiu, sau Hyper+Spațiu oriunde";
-"Start/pause – P, or Hyper+P anywhere" = "Pornește/pauză – P, sau Hyper+P oriunde";
-"Reset – R, or Hyper+R anywhere" = "Resetează – R, sau Hyper+R oriunde";
 "Font and colour" = "Font și culoare";
 "Smaller" = "Mai mic";
 "Larger" = "Mai mare";
@@ -23,11 +20,13 @@
 "Cyan" = "Cyan";
 "Black" = "Negru";
 "taken" = "ocupat";
-"Hyper+Space" = "Hyper+Spațiu";
-"⌃⇧Space" = "⌃⇧Spațiu";
 "Lap" = "Tur";
 "Start/pause" = "Pornește/pauză";
 "Reset" = "Resetează";
 "Show clock" = "Afișează ceasul";
 "Hide clock" = "Ascunde ceasul";
 "Quit Deep Fitness Timer" = "Ieși din Deep Fitness Timer";
+"Shortcut" = "Scurtătură";
+"Record a new shortcut…" = "Înregistrează o scurtătură nouă…";
+"Press the new shortcut – Esc cancels" = "Apasă scurtătura nouă – Esc anulează";
+"Space" = "Spațiu";

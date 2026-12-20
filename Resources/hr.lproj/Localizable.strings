@@ -1,8 +1,5 @@
 /* Deep Fitness Timer */
 "Close (show it again from the stopwatch in the menu bar)" = "Zatvori (ponovno prikaži preko štoperice u traci izbornika)";
-"Lap – Space, or Hyper+Space anywhere" = "Krug – razmaknica, ili Hyper+razmaknica bilo gdje";
-"Start/pause – P, or Hyper+P anywhere" = "Pokreni/pauza – P, ili Hyper+P bilo gdje";
-"Reset – R, or Hyper+R anywhere" = "Poništi – R, ili Hyper+R bilo gdje";
 "Font and colour" = "Font i boja";
 "Smaller" = "Manje";
 "Larger" = "Veće";
@@ -23,11 +20,13 @@
 "Cyan" = "Cijan";
 "Black" = "Crna";
 "taken" = "zauzeto";
-"Hyper+Space" = "Hyper+razmaknica";
-"⌃⇧Space" = "⌃⇧razmaknica";
 "Lap" = "Krug";
 "Start/pause" = "Pokreni/pauza";
 "Reset" = "Poništi";
 "Show clock" = "Prikaži sat";
 "Hide clock" = "Sakrij sat";
 "Quit Deep Fitness Timer" = "Zatvori Deep Fitness Timer";
+"Shortcut" = "Prečac";
+"Record a new shortcut…" = "Snimi novi prečac…";
+"Press the new shortcut – Esc cancels" = "Pritisnite novi prečac – Esc poništava";
+"Space" = "razmaknica";
