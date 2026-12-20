@@ -91,7 +91,11 @@ let fontChoices: [FontChoice] = {
         ("Futura", named("Futura-Bold")),
         ("Helvetica Neue", named("HelveticaNeue-Bold")),
         ("DIN", named("DINAlternate-Bold")),
+        ("Cascadia Code", named("CascadiaCode-Regular_Bold")),
         ("Menlo", named("Menlo-Bold")),
+        ("Monaco", named("Monaco")),
+        ("PT Mono", named("PTMono-Bold")),
+        ("Courier New", named("CourierNewPS-BoldMT")),
         ("Georgia", named("Georgia-Bold")),
         ("Chalkboard", named("ChalkboardSE-Bold")),
     ]
@@ -109,6 +113,9 @@ let colorChoices: [ColorChoice] = [
     ColorChoice(name: "Sort", color: .black),
 ]
 
+/// How see-through the background behind the digits is, in percent: 100 is no background at all.
+let transparencyChoices: [Int] = [100, 85, 70, 55, 40, 25, 10, 0]
+
 /// The chosen font with monospaced digits, so the clock does not jiggle as it ticks.
 func clockFont(_ c: FontChoice, _ size: CGFloat) -> NSFont {
     let f = c.make(size)
@@ -117,6 +124,15 @@ func clockFont(_ c: FontChoice, _ size: CGFloat) -> NSFont {
         NSFontDescriptor.FeatureKey.selectorIdentifier: kMonospacedNumbersSelector,
     ]]])
     return NSFont(descriptor: d, size: size) ?? f
+}
+
+/// How far the digit 0 reaches above the baseline: in some fonts digits stand taller than capitals.
+func digitTop(_ f: NSFont) -> CGFloat {
+    var ch: UniChar = 0x30, g: CGGlyph = 0
+    guard CTFontGetGlyphsForCharacters(f as CTFont, &ch, &g, 1) else { return f.capHeight }
+    var r = CGRect.zero
+    CTFontGetBoundingRectsForGlyphs(f as CTFont, .horizontal, &g, &r, 1)
+    return max(f.capHeight, r.maxY)
 }
 
 // MARK: - Clock view
@@ -133,6 +149,7 @@ final class TimerView: NSView {
 
     private var font: FontChoice { fontChoices.first { $0.name == d.string(forKey: "font") } ?? fontChoices[0] }
     private var color: ColorChoice { colorChoices.first { $0.name == d.string(forKey: "color") } ?? colorChoices[0] }
+    private var transparency: Int { d.object(forKey: "bgTransparency") as? Int ?? 100 }
 
     init(watch: Stopwatch) {
         self.watch = watch
@@ -197,8 +214,10 @@ final class TimerView: NSView {
     }
 
     override func draw(_ dirtyRect: NSRect) {
-        // Nearly invisible when idle: a fully transparent pixel would let clicks and hover fall through.
-        NSColor.black.withAlphaComponent(hovered ? 0.55 : 0.006).setFill()
+        // The chosen background; never fully transparent, as a clear pixel would let clicks and hover fall through.
+        let bgAlpha = max(0.006, 1 - CGFloat(transparency) / 100)
+        let darkInk = (color.color.usingColorSpace(.sRGB).map { 0.299 * $0.redComponent + 0.587 * $0.greenComponent + 0.114 * $0.blueComponent } ?? 1) < 0.4
+        (darkInk ? NSColor.white : NSColor.black).withAlphaComponent(hovered ? max(0.55, bgAlpha) : bgAlpha).setFill()
         NSBezierPath(roundedRect: bounds, xRadius: 14, yRadius: 14).fill()
 
         // The clock fills the window, leaving room for the controls while they show.
@@ -208,7 +227,7 @@ final class TimerView: NSView {
         let template = String(text.map { $0.isNumber ? "0" : $0 })
         let ref = clockFont(font, 100)
         let refW = (template as NSString).size(withAttributes: [.font: ref]).width
-        let cap = ref.capHeight / 100
+        let cap = digitTop(ref) / 100
         let showSub = avail.height >= 64
         let subRatio: CGFloat = 0.16, gapRatio: CGFloat = 0.14
         let perUnitH = cap + (showSub ? gapRatio + subRatio * 0.72 : 0)
@@ -218,7 +237,7 @@ final class TimerView: NSView {
 
         let ink = color.color
         let shadow = NSShadow()
-        let dark = (ink.usingColorSpace(.sRGB).map { 0.299 * $0.redComponent + 0.587 * $0.greenComponent + 0.114 * $0.blueComponent } ?? 1) < 0.4
+        let dark = darkInk
         shadow.shadowColor = (dark ? NSColor.white : NSColor.black).withAlphaComponent(0.85)
         shadow.shadowBlurRadius = max(3, size * 0.04)
         shadow.shadowOffset = .zero
@@ -228,7 +247,7 @@ final class TimerView: NSView {
         let attrs: [NSAttributedString.Key: Any] = [.font: f, .foregroundColor: ink, .shadow: shadow]
         let w = (text as NSString).size(withAttributes: attrs).width
         // In a flipped view a string is drawn from the top of its line box: lift it by the space above cap height.
-        (text as NSString).draw(at: NSPoint(x: bounds.midX - w / 2, y: top - (f.ascender - f.capHeight)), withAttributes: attrs)
+        (text as NSString).draw(at: NSPoint(x: bounds.midX - w / 2, y: top - (f.ascender - digitTop(f))), withAttributes: attrs)
 
         guard showSub else { return }
         var sf = clockFont(font, size * subRatio)
@@ -239,7 +258,7 @@ final class TimerView: NSView {
         let sattrs: [NSAttributedString.Key: Any] = [.font: sf, .foregroundColor: ink.withAlphaComponent(0.9), .shadow: shadow]
         let sw = (sub as NSString).size(withAttributes: sattrs).width
         let subTop = top + cap * size + gapRatio * size
-        (sub as NSString).draw(at: NSPoint(x: bounds.midX - sw / 2, y: subTop - (sf.ascender - sf.capHeight)), withAttributes: sattrs)
+        (sub as NSString).draw(at: NSPoint(x: bounds.midX - sw / 2, y: subTop - (sf.ascender - digitTop(sf))), withAttributes: sattrs)
     }
 
     override func layout() {
@@ -301,10 +320,23 @@ final class TimerView: NSView {
         }
         colorItem.submenu = cm
         m.addItem(colorItem)
+        let alphaItem = NSMenuItem(title: "Baggrundens gennemsigtighed", action: nil, keyEquivalent: "")
+        let am = NSMenu()
+        let current = transparency
+        for t in transparencyChoices {
+            let i = NSMenuItem(title: t == 100 ? "100 % (ingen baggrund)" : t == 0 ? "0 % (helt dækkende)" : "\(t) %", action: #selector(pickTransparency(_:)), keyEquivalent: "")
+            i.target = self
+            i.tag = t
+            i.state = t == current ? .on : .off
+            am.addItem(i)
+        }
+        alphaItem.submenu = am
+        m.addItem(alphaItem)
         m.popUp(positioning: nil, at: NSPoint(x: 0, y: gearButton.bounds.height + 4), in: gearButton)
     }
 
     @objc func pickFont(_ i: NSMenuItem) { d.set(i.representedObject as? String, forKey: "font"); needsDisplay = true }
+    @objc func pickTransparency(_ i: NSMenuItem) { d.set(i.tag, forKey: "bgTransparency"); needsDisplay = true }
     @objc func pickColor(_ i: NSMenuItem) { d.set(i.representedObject as? String, forKey: "color"); needsDisplay = true }
 
     @objc func lap() { watch.lap(); refresh(); onChange() }
