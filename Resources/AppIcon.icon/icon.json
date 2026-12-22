@@ -1,5 +1,5 @@
 {
-  "fill" : { "solid" : "srgb:0.25000,0.25000,0.27000,1.00000" },
+  "fill" : { "solid" : "srgb:0.87500,0.87500,0.87500,1.00000" },
   "groups" : [
     {
       "layers" : [ { "glass" : false, "image-name" : "1337.png", "name" : "1337" } ],
