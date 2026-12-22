@@ -1,4 +1,4 @@
-// Draws the app icon: "13:37" in bordeaux Cascadia Code with a light glow on black.
+// Draws the app icon: "13:37" in bordeaux Cascadia Code with a light glow on smoky dark grey, like the clock over a light page.
 // Run: swift tools/make-icon.swift  (writes Resources/AppIcon.icon for macOS 26 and
 // Resources/Assets.xcassets/AppIcon.appiconset for older macOS)
 import AppKit
@@ -6,6 +6,8 @@ import AppKit
 let side: CGFloat = 1024
 // Bordeaux digits with the clock's own glow: dark ink gets a light shadow, as on the clock.
 let bordeaux = NSColor(red: 0.55, green: 0.04, blue: 0.14, alpha: 1)
+// Smoky dark grey: the clock's tinted glass over a light page.
+let smoke = NSColor(srgbRed: 0.25, green: 0.25, blue: 0.27, alpha: 1)
 
 /// The icon at px pixels. With background the digits sit in Apple's 824 pt rounded square (the
 /// pre-macOS 26 icon); without it the digits fill the whole canvas, which macOS 26 maps onto its shape.
@@ -17,7 +19,7 @@ func render(_ px: Int, background: Bool = true) -> Data {
     NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
     let body = background ? NSRect(x: 100, y: 100, width: 824, height: 824) : NSRect(x: 0, y: 0, width: side, height: side)
     if background {
-        NSColor.black.setFill()
+        smoke.setFill()
         NSBezierPath(roundedRect: body, xRadius: 185, yRadius: 185).fill()
     }
     let text = "13:37" as NSString
@@ -55,13 +57,13 @@ try #"{"info":{"author":"xcode","version":1}}"#
     .write(to: dir.deletingLastPathComponent().appendingPathComponent("Contents.json"), atomically: true, encoding: .utf8)
 print("wrote", images.count, "icons")
 
-// macOS 26 icon (Icon Composer format): the digits as one flat layer on black (macOS draws icon fills opaque).
+// macOS 26 icon (Icon Composer format): the digits as one flat layer on smoky dark grey (macOS draws icon fills opaque).
 let icon = URL(fileURLWithPath: "Resources/AppIcon.icon")
 try FileManager.default.createDirectory(at: icon.appendingPathComponent("Assets"), withIntermediateDirectories: true)
 try render(1024, background: false).write(to: icon.appendingPathComponent("Assets/1337.png"))
 try """
 {
-  "fill" : { "solid" : "srgb:0.00000,0.00000,0.00000,1.00000" },
+  "fill" : { "solid" : "srgb:0.25000,0.25000,0.27000,1.00000" },
   "groups" : [
     {
       "layers" : [ { "glass" : false, "image-name" : "1337.png", "name" : "1337" } ],
