@@ -168,7 +168,6 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "1337 Timer";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
-				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Lasse Lindgård";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -197,7 +196,6 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "1337 Timer";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
-				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 Lasse Lindgård";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

@@ -105,7 +105,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             panel.setFrameOrigin(NSPoint(x: s.maxX - 365, y: s.maxY - 247))
         }
         panel.setFrameAutosaveName("TimerPanel")
-        panel.orderFrontRegardless()
+        showPanel()
+
+        // A Dock app needs its own menu bar: the app menu with Quit (⌘Q).
+        let appMenu = NSMenu()
+        appMenu.addItem(withTitle: L("Quit 1337 Timer"), action: #selector(quit), keyEquivalent: "q").target = self
+        let appItem = NSMenuItem()
+        appItem.submenu = appMenu
+        NSApp.mainMenu = NSMenu()
+        NSApp.mainMenu?.addItem(appItem)
 
         installHotKeyHandler()
         status = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
@@ -185,7 +193,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc func lap() { view.lap() }
     @objc func toggle() { view.toggle() }
     @objc func reset() { view.reset() }
-    @objc func showPanel() { panel.orderFrontRegardless() }
+    /// Brings the clock forward, and back onto a screen if a display it was saved on is gone.
+    @objc func showPanel() {
+        if !NSScreen.screens.contains(where: { $0.visibleFrame.intersects(panel.frame) }), let s = NSScreen.main?.visibleFrame {
+            panel.setFrameOrigin(NSPoint(x: s.maxX - panel.frame.width - 20, y: s.maxY - panel.frame.height - 20))
+        }
+        panel.orderFrontRegardless()
+    }
+
+    /// Opening the app again (Dock, Applications, Spotlight) shows the clock.
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        showPanel()
+        return false
+    }
     @objc func hidePanel() { panel.orderOut(nil) }
     @objc func quit() { NSApp.terminate(nil) }
 }
@@ -205,7 +225,7 @@ for f in (Bundle.main.urls(forResourcesWithExtension: "ttf", subdirectory: "Font
 }
 
 let app = NSApplication.shared
-app.setActivationPolicy(.accessory)
+app.setActivationPolicy(.regular)
 let delegate = AppDelegate()
 app.delegate = delegate
 app.run()

@@ -56,7 +56,7 @@ Lavet til intervaltræning, runder i fitnesscentret, tidtagning af oplæg og mø
 
 ## Review notes
 
-The app is an accessory (menu bar) app with a floating window. The default global lap shortcut is ⌃⇧Space; it can be changed from the gear menu on the clock (hover the clock to see the gear) → "Record a new shortcut…". No login is needed.
+The app shows in the Dock and the menu bar and has a floating window; opening it again from the Dock brings the window forward. The default global lap shortcut is ⌃⇧Space; it can be changed from the gear menu on the clock (hover the clock to see the gear) → "Record a new shortcut…". No login is needed.
 
 ## Screenshots
 
