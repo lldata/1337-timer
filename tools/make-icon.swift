@@ -1,27 +1,39 @@
-// Draws the app icon: "13:37" in red Cascadia Code on a rounded square that is 85 % transparent.
-// Run: swift tools/make-icon.swift  (writes Resources/Assets.xcassets/AppIcon.appiconset)
+// Draws the app icon: "13:37" in bordeaux Cascadia Code with a light glow on black.
+// Run: swift tools/make-icon.swift  (writes Resources/AppIcon.icon for macOS 26 and
+// Resources/Assets.xcassets/AppIcon.appiconset for older macOS)
 import AppKit
 
 let side: CGFloat = 1024
-func render(_ px: Int) -> Data {
+// Bordeaux digits with the clock's own glow: dark ink gets a light shadow, as on the clock.
+let bordeaux = NSColor(red: 0.55, green: 0.04, blue: 0.14, alpha: 1)
+
+/// The icon at px pixels. With background the digits sit in Apple's 824 pt rounded square (the
+/// pre-macOS 26 icon); without it the digits fill the whole canvas, which macOS 26 maps onto its shape.
+func render(_ px: Int, background: Bool = true) -> Data {
     let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: px, pixelsHigh: px, bitsPerSample: 8, samplesPerPixel: 4,
                                hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
     rep.size = NSSize(width: side, height: side)
     NSGraphicsContext.saveGraphicsState()
     NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep)
-    // Apple's macOS icon grid: an 824 pt rounded square centred on the 1024 pt canvas.
-    let body = NSRect(x: 100, y: 100, width: 824, height: 824)
-    NSColor.black.withAlphaComponent(0.15).setFill()
-    NSBezierPath(roundedRect: body, xRadius: 185, yRadius: 185).fill()
+    let body = background ? NSRect(x: 100, y: 100, width: 824, height: 824) : NSRect(x: 0, y: 0, width: side, height: side)
+    if background {
+        NSColor.black.setFill()
+        NSBezierPath(roundedRect: body, xRadius: 185, yRadius: 185).fill()
+    }
     let text = "13:37" as NSString
     let font = NSFont(name: "CascadiaCode-Regular_Bold", size: 100) ?? .monospacedSystemFont(ofSize: 100, weight: .bold)
     let w100 = text.size(withAttributes: [.font: font]).width
-    let f = NSFont(descriptor: font.fontDescriptor, size: 100 * (body.width * 0.84) / w100)!
-    let attrs: [NSAttributedString.Key: Any] = [.font: f, .foregroundColor: NSColor(red: 1, green: 0.27, blue: 0.23, alpha: 1)]
+    // As large as the shape allows: the rounded corners leave the full width free across the middle.
+    let size = 100 * (body.width * 0.92) / w100
+    let f = NSFont(descriptor: font.fontDescriptor, size: size)!
+    let shadow = NSShadow()
+    shadow.shadowColor = NSColor.white.withAlphaComponent(0.85)
+    shadow.shadowBlurRadius = max(3, size * 0.04)
+    shadow.shadowOffset = .zero
+    let attrs: [NSAttributedString.Key: Any] = [.font: f, .foregroundColor: bordeaux, .shadow: shadow]
     let sz = text.size(withAttributes: attrs)
     // Centre the digits on their real height, not the line box.
-    let digitH = f.capHeight
-    let baseline = body.midY - digitH / 2
+    let baseline = body.midY - f.capHeight / 2
     text.draw(at: NSPoint(x: body.midX - sz.width / 2, y: baseline + f.descender), withAttributes: attrs)
     NSGraphicsContext.restoreGraphicsState()
     return rep.representation(using: .png, properties: [:])!
@@ -42,3 +54,22 @@ try #"{"images":[\#(images.joined(separator: ","))],"info":{"author":"xcode","ve
 try #"{"info":{"author":"xcode","version":1}}"#
     .write(to: dir.deletingLastPathComponent().appendingPathComponent("Contents.json"), atomically: true, encoding: .utf8)
 print("wrote", images.count, "icons")
+
+// macOS 26 icon (Icon Composer format): the digits as one flat layer on black (macOS draws icon fills opaque).
+let icon = URL(fileURLWithPath: "Resources/AppIcon.icon")
+try FileManager.default.createDirectory(at: icon.appendingPathComponent("Assets"), withIntermediateDirectories: true)
+try render(1024, background: false).write(to: icon.appendingPathComponent("Assets/1337.png"))
+try """
+{
+  "fill" : { "solid" : "srgb:0.00000,0.00000,0.00000,1.00000" },
+  "groups" : [
+    {
+      "layers" : [ { "glass" : false, "image-name" : "1337.png", "name" : "1337" } ],
+      "shadow" : { "kind" : "none", "opacity" : 0 },
+      "translucency" : { "enabled" : false, "value" : 0 }
+    }
+  ],
+  "supported-platforms" : { "squares" : [ "macOS" ] }
+}
+""".write(to: icon.appendingPathComponent("icon.json"), atomically: true, encoding: .utf8)
+print("wrote AppIcon.icon")
