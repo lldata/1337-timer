@@ -1,11 +1,11 @@
-// Draws the app icon: "13:37" in bordeaux Cascadia Code with a light glow on smoky dark grey, like the clock over a light page.
+// Draws the app icon: "13:37" in bordeaux Cascadia Code with a light rim and glow on smoky dark grey, like the clock over a light page.
 // Run: swift tools/make-icon.swift  (writes Resources/AppIcon.icon for macOS 26 and
 // Resources/Assets.xcassets/AppIcon.appiconset for older macOS)
 import AppKit
 
 let side: CGFloat = 1024
 // Bordeaux digits with the clock's own glow: dark ink gets a light shadow, as on the clock.
-let bordeaux = NSColor(red: 0.55, green: 0.04, blue: 0.14, alpha: 1)
+let bordeaux = NSColor(red: 0.72, green: 0.05, blue: 0.17, alpha: 1)
 // Smoky dark grey: the clock's tinted glass over a light page.
 let smoke = NSColor(srgbRed: 0.25, green: 0.25, blue: 0.27, alpha: 1)
 
@@ -29,14 +29,15 @@ func render(_ px: Int, background: Bool = true) -> Data {
     let size = 100 * (body.width * 0.92) / w100
     let f = NSFont(descriptor: font.fontDescriptor, size: size)!
     let shadow = NSShadow()
-    shadow.shadowColor = NSColor.white.withAlphaComponent(0.85)
-    shadow.shadowBlurRadius = max(3, size * 0.04)
+    shadow.shadowColor = NSColor.white.withAlphaComponent(0.9)
+    shadow.shadowBlurRadius = max(2, size * 0.06)
     shadow.shadowOffset = .zero
-    let attrs: [NSAttributedString.Key: Any] = [.font: f, .foregroundColor: bordeaux, .shadow: shadow]
-    let sz = text.size(withAttributes: attrs)
+    let sz = text.size(withAttributes: [.font: f])
     // Centre the digits on their real height, not the line box.
-    let baseline = body.midY - f.capHeight / 2
-    text.draw(at: NSPoint(x: body.midX - sz.width / 2, y: baseline + f.descender), withAttributes: attrs)
+    let at = NSPoint(x: body.midX - sz.width / 2, y: body.midY - f.capHeight / 2 + f.descender)
+    // A light rim with the glow round it, then the bordeaux digits on top: readable down to Dock size.
+    text.draw(at: at, withAttributes: [.font: f, .strokeColor: NSColor(white: 0.96, alpha: 1), .strokeWidth: 9, .shadow: shadow])
+    text.draw(at: at, withAttributes: [.font: f, .foregroundColor: bordeaux])
     NSGraphicsContext.restoreGraphicsState()
     return rep.representation(using: .png, properties: [:])!
 }
